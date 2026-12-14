@@ -113,7 +113,6 @@
     <!-- ===================================================================== -->
     <section id="viewAuction" class="space-y-6 animate-in">
 
-      <!-- Aviso si la cuenta activa está suspendida -->
       <div id="auctionSuspendedNotice" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/40 p-4 text-xs sm:text-sm text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <strong class="text-rose-300 uppercase">⛔ Cuenta Suspendida:</strong> Tu cuenta ha sido suspendida por administración y no puede pujar ni recargar en este momento.
@@ -123,7 +122,6 @@
         </button>
       </div>
 
-      <!-- Regla transparente de cobro por puja -->
       <div class="rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900/90 to-emerald-500/10 border border-amber-500/30 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-start gap-3">
           <span class="text-xl leading-none mt-0.5">📢</span>
@@ -172,7 +170,6 @@
                   </span>
                 </div>
 
-                <!-- Cronómetro de solo lectura para participantes -->
                 <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3.5">
                   <div class="flex items-center justify-between gap-1">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Tiempo Restante</span>
@@ -187,20 +184,37 @@
             </div>
           </div>
 
-          <!-- Postor líder actual -->
-          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-xl">👑</span>
-              <div class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Última Puja / Líder Actual</span>
-                <span id="leadingBidderEl" class="text-sm sm:text-base font-extrabold text-white truncate block">
-                  Sin pujas aún — sé el primero en pujar
-                </span>
+          <!-- Fila inferior: Líder actual a la izquierda + Ganador de la ronda a la derecha -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl shrink-0">👑</span>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Última Puja / Líder Actual</span>
+                  <span id="leadingBidderEl" class="text-sm font-extrabold text-white truncate block">
+                    Sin pujas aún — sé el primero en pujar
+                  </span>
+                </div>
               </div>
+              <span id="leadingYouBadge" class="hidden shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">
+                Vas ganando
+              </span>
             </div>
-            <span id="leadingYouBadge" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
-              Vas ganando
-            </span>
+
+            <div id="winnerBoxEl" class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl shrink-0">🏆</span>
+                <div class="min-w-0">
+                  <span id="winnerLabelEl" class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Ganador de la Ronda</span>
+                  <span id="winnerNameEl" class="text-sm font-extrabold text-slate-300 truncate block">
+                    En curso hasta cerrar reloj
+                  </span>
+                </div>
+              </div>
+              <span id="winnerPriceBadgeEl" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono text-xs font-black">
+                $0.00
+              </span>
+            </div>
           </div>
         </div>
 
@@ -266,7 +280,6 @@
     <!-- ===================================================================== -->
     <section id="viewAccount" class="hidden space-y-6 animate-in">
 
-      <!-- Acceso / Registro con Usuario y Contraseña -->
       <div id="authGateSection" class="panel-card rounded-3xl p-5 sm:p-7 border border-emerald-500/30 shadow-2xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div>
@@ -291,82 +304,66 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7">
-            <!-- Formulario Iniciar Sesión -->
-            <div id="loginPanel" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-white">🔑 Entrar a tu Cuenta</h3>
-                <span class="text-[11px] font-bold text-emerald-400">Recupera saldo y pujas</span>
-              </div>
-
-              <div>
-                <label for="loginUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario</label>
-                <input id="loginUsername" type="text" autocomplete="username" placeholder="Ej. maria_pujas" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
-              </div>
-
-              <div>
-                <label for="loginPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña</label>
-                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
-              </div>
-
-              <button type="button" onclick="window.app.loginParticipant()" class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
-                🔓 Iniciar Sesión
-              </button>
+        <div class="max-w-xl mx-auto w-full">
+          <!-- Formulario Iniciar Sesión -->
+          <div id="loginPanel" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-white">🔑 Entrar a tu Cuenta</h3>
+              <span class="text-[11px] font-bold text-emerald-400">Recupera saldo y pujas</span>
             </div>
 
-            <!-- Formulario Crear Cuenta Nueva -->
-            <div id="registerPanel" class="hidden rounded-2xl bg-slate-950/90 border border-sky-500/35 p-5 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <h3 class="text-base font-black text-white">✨ Crear Cuenta Nueva</h3>
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-black">
-                  Arranca en $0.00 • 0 pujas libres
-                </span>
-              </div>
-
-              <div>
-                <label for="regUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario <span class="text-rose-400">*</span></label>
-                <input id="regUsername" type="text" maxlength="28" autocomplete="username" placeholder="Ej. luis_2026" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-sky-400" />
-              </div>
-
-              <div>
-                <label for="regDisplayName" class="block text-xs font-bold text-slate-300 mb-1.5">Nombre visible (opcional)</label>
-                <input id="regDisplayName" type="text" maxlength="32" placeholder="Ej. Luis Castellano" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="regPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña <span class="text-rose-400">*</span></label>
-                  <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label for="regPasswordConfirm" class="block text-xs font-bold text-slate-300 mb-1.5">Confirmar contraseña <span class="text-rose-400">*</span></label>
-                  <input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
-                Cada cuenta nueva comienza estrictamente con <strong>$0.00 (0 pujas)</strong> y sin recargas automáticas.
-              </div>
-
-              <button type="button" onclick="window.app.registerParticipant()" class="w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
-                ✅ Crear Cuenta ($0.00)
-              </button>
+            <div>
+              <label for="loginUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario</label>
+              <input id="loginUsername" type="text" autocomplete="username" placeholder="Escribe tu usuario" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
             </div>
+
+            <div>
+              <label for="loginPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña</label>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+
+            <button type="button" onclick="window.app.loginParticipant()" class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
+              🔓 Iniciar Sesión
+            </button>
           </div>
 
-          <!-- Lista rápida de cuentas existentes -->
-          <div class="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black uppercase tracking-wider text-slate-200">👥 Cuentas Registradas</h3>
-              <span class="text-[11px] text-slate-400">Protegidas con clave</span>
+          <!-- Formulario Crear Cuenta Nueva -->
+          <div id="registerPanel" class="hidden rounded-2xl bg-slate-950/90 border border-sky-500/35 p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-base font-black text-white">✨ Crear Cuenta Nueva</h3>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-black">
+                Arranca en $0.00 • 0 pujas libres
+              </span>
             </div>
-            <p class="text-xs text-slate-400">
-              Selecciona un usuario para autocompletar su nombre e ingresa su contraseña.
-            </p>
-            <div id="registeredUsersList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-              <p class="text-xs text-slate-500">Cargando cuentas...</p>
+
+            <div>
+              <label for="regUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario <span class="text-rose-400">*</span></label>
+              <input id="regUsername" type="text" maxlength="28" autocomplete="username" placeholder="Elige un nombre de usuario" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-sky-400" />
             </div>
+
+            <div>
+              <label for="regDisplayName" class="block text-xs font-bold text-slate-300 mb-1.5">Nombre visible (opcional)</label>
+              <input id="regDisplayName" type="text" maxlength="32" placeholder="Cómo aparecerás en la subasta" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña <span class="text-rose-400">*</span></label>
+                <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label for="regPasswordConfirm" class="block text-xs font-bold text-slate-300 mb-1.5">Confirmar contraseña <span class="text-rose-400">*</span></label>
+                <input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
+              Cada cuenta nueva comienza estrictamente con <strong>$0.00 (0 pujas)</strong> y sin recargas automáticas.
+            </div>
+
+            <button type="button" onclick="window.app.registerParticipant()" class="w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
+              ✅ Crear Cuenta ($0.00)
+            </button>
           </div>
         </div>
       </div>
@@ -386,1010 +383,3 @@
                 </span>
                 <span id="accountBadgeStatus" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
                   ● Activa
-                </span>
-              </div>
-              <h2 id="accountDisplayHeading" class="text-2xl sm:text-3xl font-black text-white pt-1">
-                Participante
-              </h2>
-              <p id="accountIdCaption" class="text-xs text-slate-400 font-mono break-all">ID: --</p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="window.app.openRechargeModal()" class="px-4 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-black shadow-lg transition">
-                📩 Solicitar Recarga
-              </button>
-              <button type="button" onclick="window.app.switchView('auction')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition">
-                🔨 Ir a la Subasta
-              </button>
-              <button type="button" onclick="window.app.signOutParticipant()" class="px-4 py-2.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs sm:text-sm font-black transition">
-                🚪 Cerrar Sesión
-              </button>
-            </div>
-          </div>
-
-          <div id="accountSuspendedAlert" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/40 p-4 text-xs sm:text-sm text-rose-200">
-            <strong class="text-rose-300">⛔ Cuenta Suspendida:</strong> Esta cuenta está suspendida por administración. No es posible pujar ni solicitar recargas mientras continúe suspendida.
-          </div>
-
-          <!-- Métricas personales -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-              <span class="block text-xs font-bold uppercase text-slate-400">Saldo Actual</span>
-              <span id="accountBalanceEl" class="font-mono text-3xl font-black text-white mt-1 block">$0.00</span>
-              <span class="text-[11px] text-slate-500">Persistido en la nube</span>
-            </div>
-            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-              <span class="block text-xs font-bold uppercase text-slate-400">Pujas Disponibles</span>
-              <span id="accountBidsAvailEl" class="font-mono text-3xl font-black text-emerald-400 mt-1 block">0</span>
-              <span id="accountRateNoteEl" class="text-[11px] text-slate-500">$0.50 por puja</span>
-            </div>
-            <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-              <span class="block text-xs font-bold uppercase text-slate-400">Mis Pujas Realizadas</span>
-              <span id="accountMyBidsEl" class="font-mono text-3xl font-black text-sky-400 mt-1 block">0</span>
-              <span class="text-[11px] text-slate-500">Historial de esta cuenta</span>
-            </div>
-          </div>
-
-          <!-- Ajustes de nombre visible y contraseña -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 space-y-2">
-              <label for="editAliasInput" class="block text-xs font-extrabold text-slate-300">Nombre visible en la subasta</label>
-              <div class="flex flex-col sm:flex-row gap-2.5">
-                <input id="editAliasInput" type="text" maxlength="32" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
-                <button type="button" onclick="window.app.saveProfileAlias()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition">
-                  💾 Guardar Nombre
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 space-y-2">
-              <label for="newPasswordInput" class="block text-xs font-extrabold text-slate-300">Cambiar contraseña</label>
-              <div class="flex flex-col sm:flex-row gap-2.5">
-                <input id="newPasswordInput" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mín. 4 caracteres)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
-                <button type="button" onclick="window.app.changeParticipantPassword()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-black transition">
-                  🔑 Actualizar Clave
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Historiales personales + cambio de cuenta -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 panel-card rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black uppercase tracking-wider text-slate-200">💳 Mis Solicitudes de Recarga</h3>
-              <span class="text-[11px] text-slate-400">Solo tu cuenta</span>
-            </div>
-            <div id="accountRechargesList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-              <div class="text-center py-6 text-xs text-slate-500">Sin solicitudes de recarga registradas.</div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 panel-card rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black uppercase tracking-wider text-slate-200">🔨 Mis Pujas</h3>
-              <span class="text-[11px] text-slate-400">Historial personal</span>
-            </div>
-            <div id="accountBidsList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-              <div class="text-center py-6 text-xs text-slate-500">Aún no has realizado pujas.</div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-3 panel-card rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-            <div>
-              <h3 class="text-sm font-black uppercase tracking-wider text-white">🔄 Sesión</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                Cierra tu sesión o crea una cuenta nueva (inicia en <strong class="text-emerald-400">$0.00</strong>).
-              </p>
-            </div>
-            <button type="button" onclick="window.app.signOutParticipant()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs font-black transition">
-              🚪 Cerrar Sesión
-            </button>
-            <button type="button" onclick="window.app.jumpToNewAccountForm()" class="w-full py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition">
-              ✨ Crear Otra Cuenta ($0.00)
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VISTA 3: PANEL DEL ADMINISTRADOR (PROTEGIDO CON PIN ADMIN2026)      -->
-    <!-- ===================================================================== -->
-    <section id="viewAdmin" class="hidden space-y-6 animate-in">
-
-      <div class="panel-card rounded-3xl p-5 sm:p-6 border border-emerald-500/30 shadow-xl space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-black uppercase">
-              🛡️ Panel de Control del Organizador
-            </span>
-            <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5">
-              Avance de Ganancia, Pagos, Tiempo, Productos y Cuentas
-            </h2>
-          </div>
-          <button type="button" onclick="window.app.lockAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-extrabold transition">
-            🔒 Bloquear Admin
-          </button>
-        </div>
-
-        <!-- Tarjetas de métricas operativas -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl bg-slate-950/90 border border-emerald-500/30 p-4">
-            <span class="block text-xs font-bold uppercase text-slate-400">Recargas Aprobadas</span>
-            <span id="admTotalRevenue" class="font-mono text-2xl sm:text-3xl font-black text-emerald-400 mt-1 block">$0.00</span>
-            <span class="text-[11px] text-slate-500">Ingresos confirmados Pago Móvil</span>
-          </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-            <span class="block text-xs font-bold uppercase text-slate-400">Valor Pujas Consumidas</span>
-            <span id="admBidsRevenue" class="font-mono text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">$0.00</span>
-            <span id="admTotalBidsCount" class="text-[11px] text-slate-500">0 pujas × $0.50</span>
-          </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-            <span class="block text-xs font-bold uppercase text-slate-400">Solicitudes Pendientes</span>
-            <span id="admPendingCount" class="font-mono text-2xl sm:text-3xl font-black text-rose-400 mt-1 block">0</span>
-            <span class="text-[11px] text-slate-500">Por verificar referencia</span>
-          </div>
-          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
-            <span class="block text-xs font-bold uppercase text-slate-400">Cuentas Registradas</span>
-            <span id="admUsersCount" class="font-mono text-2xl sm:text-3xl font-black text-sky-400 mt-1 block">0</span>
-            <span class="text-[11px] text-slate-500">Participantes en nube</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Configuración del Producto y Control de Subasta -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 panel-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <h3 class="text-base font-black text-white">📦 Producto en Subasta y Control de Ronda</h3>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="sm:col-span-2">
-              <label class="block font-bold text-slate-300 mb-1">Nombre del Producto</label>
-              <input id="admProdTitle" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white" />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label class="block font-bold text-slate-300 mb-1">Descripción</label>
-              <input id="admProdDesc" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-            </div>
-
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">Valor Comercial Ref. ($)</label>
-              <input id="admProdRetail" type="number" step="0.01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
-            </div>
-
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">Duración al Reiniciar (segundos)</label>
-              <input id="admDurationSec" type="number" min="15" value="180" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label class="block font-bold text-slate-300 mb-1">URL de Imagen o Subir Foto desde Equipo</label>
-              <div class="flex flex-col sm:flex-row gap-2.5 items-center">
-                <input id="admProdImgUrl" type="text" placeholder="https://..." oninput="window.app.previewAdminImage(this.value)" class="flex-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-                <input type="file" accept="image/*" onchange="window.app.handleAdminImageFile(event)" class="text-xs text-slate-400" />
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-800">
-            <img id="admImgPreview" src="" alt="Vista previa" class="w-20 h-20 rounded-2xl object-contain bg-slate-950 border border-slate-800 p-1" />
-            <div class="flex flex-wrap gap-2.5 flex-1">
-              <button type="button" onclick="window.app.saveAdminProduct(false)" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
-                💾 Guardar Cambios
-              </button>
-              <button type="button" onclick="window.app.addAdminTime(30)" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition">
-                ⏱️ +30 Segundos
-              </button>
-              <button type="button" onclick="window.app.saveAdminProduct(true)" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition">
-                🔄 Reiniciar Ronda a $0.00
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Solicitudes de Recarga Pago Móvil -->
-        <div class="lg:col-span-5 panel-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-black text-white">💳 Recargas Pago Móvil Pendientes</h3>
-            <span class="text-[11px] font-mono text-emerald-400">Mercantil 0105</span>
-          </div>
-          <div id="admRechargesList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-            <p class="text-xs text-slate-500">Sin solicitudes pendientes.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gestión de Cuentas de Participantes -->
-      <div class="panel-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-black text-white">👥 Gestión de Cuentas de Participantes</h3>
-          <span class="text-xs text-slate-400">Suspender, reactivar o acreditar saldo manual</span>
-        </div>
-        <div id="admUsersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: SOLICITAR RECARGA PAGO MÓVIL                                   -->
-  <!-- ===================================================================== -->
-  <div id="rechargeModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="panel-card rounded-3xl max-w-md w-full p-6 border border-violet-500/40 shadow-2xl space-y-4 animate-in">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[11px] font-black uppercase text-violet-400">Recarga Prepagada</span>
-          <h3 class="text-lg font-black text-white">Pago Móvil Oficial</h3>
-        </div>
-        <button type="button" onclick="window.app.closeModal('rechargeModal')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white font-bold">✕</button>
-      </div>
-
-      <!-- Datos Oficiales de Pago Móvil -->
-      <div class="rounded-2xl bg-slate-950/95 border border-emerald-500/30 p-4 space-y-1.5 text-xs">
-        <p class="text-[11px] font-black uppercase text-emerald-400 mb-1">Transfiere únicamente a estos datos:</p>
-        <div class="flex justify-between">
-          <span class="text-slate-400">Banco:</span>
-          <strong class="text-white font-mono">Banco Mercantil (0105)</strong>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-slate-400">Teléfono:</span>
-          <strong class="text-white font-mono">0412-0701747</strong>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-slate-400">Cédula:</span>
-          <strong class="text-white font-mono">V-17.006.718</strong>
-        </div>
-        <p class="text-[11px] text-amber-300 pt-1.5 border-t border-slate-800/80">
-          Tarifa fija: <strong>$0.50 por puja</strong> (no reembolsable).
-        </p>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label for="recAmountSelect" class="block text-xs font-bold text-slate-300 mb-1">Selecciona el monto recargado (USD)</label>
-          <select id="recAmountSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-violet-400">
-            <option value="2.50">$2.50 USD — (5 Pujas de $0.50)</option>
-            <option value="5.00" selected>$5.00 USD — (10 Pujas de $0.50)</option>
-            <option value="10.00">$10.00 USD — (20 Pujas de $0.50)</option>
-            <option value="25.00">$25.00 USD — (50 Pujas de $0.50)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="recRefInput" class="block text-xs font-bold text-slate-300 mb-1">Número de Referencia del Pago Móvil</label>
-          <input id="recRefInput" type="text" maxlength="20" placeholder="Ej. 00482910" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-violet-400" />
-        </div>
-
-        <button type="button" onclick="window.app.submitRechargeRequest()" class="w-full py-3 px-4 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-black text-sm shadow-lg transition">
-          📩 Enviar Reporte de Pago
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: ACCESO AL PANEL ADMIN (PIN ESTRICTO ADMIN2026)                 -->
-  <!-- ===================================================================== -->
-  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="panel-card rounded-3xl max-w-sm w-full p-6 border border-amber-500/40 shadow-2xl space-y-4 animate-in">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[11px] font-black uppercase text-amber-400">Acceso Restringido</span>
-          <h3 class="text-lg font-black text-white">🔒 Desbloquear Panel Admin</h3>
-        </div>
-        <button type="button" onclick="window.app.closeModal('adminPinModal')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white font-bold">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-400 leading-relaxed">
-        Las cuentas de participantes no tienen acceso administrativo. Ingresa el PIN del organizador para continuar.
-      </p>
-
-      <div>
-        <label for="adminPinField" class="block text-xs font-bold text-slate-300 mb-1">PIN de Administrador</label>
-        <input id="adminPinField" type="password" placeholder="•••••••••" onkeydown="if(event.key==='Enter') window.app.verifyAdminPin()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-amber-400" />
-      </div>
-
-      <button type="button" onclick="window.app.verifyAdminPin()" class="w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-lg transition">
-        🔓 Verificar PIN y Entrar
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- LÓGICA DE APLICACIÓN CON FIREBASE FIRESTORE (subastaflash-2d014)      -->
-  <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
-      collection, onSnapshot, query, orderBy, limit, increment
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyD3HQugE7pRQJGnceHoyicdmosqmtaknn0",
-      authDomain: "subastaflash-2d014.firebaseapp.com",
-      projectId: "subastaflash-2d014",
-      storageBucket: "subastaflash-2d014.firebasestorage.app",
-      messagingSenderId: "112177993107",
-      appId: "1:112177993107:web:5269954af12fdfe32f4466"
-    };
-
-    const firebaseApp = initializeApp(firebaseConfig);
-    const db = getFirestore(firebaseApp);
-
-    const BID_COST = 0.50;
-    const BID_INCREMENT = 0.01;
-    const ADMIN_PIN = "ADMIN2026";
-    const SESSION_USER_KEY = "sf_participant_username";
-    const SESSION_ADMIN_KEY = "sf_admin_unlocked";
-
-    const state = {
-      currentView: "auction",
-      participant: null,
-      adminUnlocked: sessionStorage.getItem(SESSION_ADMIN_KEY) === "1",
-      auction: null,
-      users: [],
-      bids: [],
-      recharges: []
-    };
-
-    const auctionDocRef = doc(db, "system", "active_auction");
-
-    function toast(msg, type = "info") {
-      const stack = document.getElementById("toastStack");
-      const el = document.createElement("div");
-      const colors = {
-        success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-200",
-        error: "bg-rose-950/95 border-rose-500/60 text-rose-200",
-        info: "bg-slate-900/95 border-slate-700 text-slate-100"
-      };
-      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-bold shadow-2xl animate-in ${colors[type] || colors.info}`;
-      el.textContent = msg;
-      stack.appendChild(el);
-      setTimeout(() => el.remove(), 3800);
-    }
-
-    function fmtMoney(n) {
-      return `$${Number(n || 0).toFixed(2)}`;
-    }
-
-    async function initCloudState() {
-      try {
-        const snap = await getDoc(auctionDocRef);
-        if (!snap.exists()) {
-          await setDoc(auctionDocRef, {
-            title: "Smartwatch Deportivo AMOLED Pro",
-            description: "Reloj inteligente resistente al agua, GPS integrado y batería de 10 días. Envío nacional.",
-            retailPrice: 450.00,
-            imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
-            currentPrice: 0.00,
-            totalBids: 0,
-            leadingUsername: "",
-            leadingDisplayName: "",
-            endTime: Date.now() + 180000,
-            durationSec: 180
-          });
-        }
-        const badge = document.getElementById("cloudStatusBadge");
-        badge.textContent = "● En Vivo";
-        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-      } catch (err) {
-        const badge = document.getElementById("cloudStatusBadge");
-        badge.textContent = "● Error Reglas";
-        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40";
-      }
-    }
-
-    // Suscripciones en tiempo real
-    onSnapshot(auctionDocRef, (snap) => {
-      if (!snap.exists()) return;
-      state.auction = snap.data();
-      renderAll();
-    });
-
-    onSnapshot(collection(db, "users"), (snap) => {
-      state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const savedUsername = localStorage.getItem(SESSION_USER_KEY);
-      if (savedUsername) {
-        state.participant = state.users.find(u => u.username === savedUsername) || null;
-      } else {
-        state.participant = null;
-      }
-      renderAll();
-    });
-
-    onSnapshot(query(collection(db, "bids"), orderBy("timestamp", "desc"), limit(50)), (snap) => {
-      state.bids = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAll();
-    });
-
-    onSnapshot(query(collection(db, "recharges"), orderBy("createdAt", "desc")), (snap) => {
-      state.recharges = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAll();
-    });
-
-    // Cronómetro local sincronizado de solo lectura
-    setInterval(() => {
-      if (!state.auction) return;
-      const diff = Math.max(0, Math.floor((state.auction.endTime - Date.now()) / 1000));
-      const mins = String(Math.floor(diff / 60)).padStart(2, "0");
-      const secs = String(diff % 60).padStart(2, "0");
-      document.getElementById("auctionTimerEl").textContent = `${mins}:${secs}`;
-
-      const stateTag = document.getElementById("timerStateTag");
-      const livePill = document.getElementById("auctionLivePill");
-      const bidBtn = document.getElementById("mainBidButton");
-
-      if (diff === 0) {
-        stateTag.textContent = "CERRADO";
-        stateTag.className = "px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-300";
-        livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> RONDA FINALIZADA`;
-        livePill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/30";
-        bidBtn.disabled = true;
-        bidBtn.classList.add("opacity-60", "cursor-not-allowed");
-      } else {
-        stateTag.textContent = "ACTIVO";
-        stateTag.className = "px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300";
-        livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SUBASTA ACTIVA`;
-        livePill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
-        bidBtn.disabled = false;
-        bidBtn.classList.remove("opacity-60", "cursor-not-allowed");
-      }
-    }, 300);
-
-    function renderAll() {
-      renderHeader();
-      renderAuctionView();
-      renderAccountView();
-      renderAdminView();
-    }
-
-    function renderHeader() {
-      const p = state.participant;
-      const balance = p ? Number(p.balance || 0) : 0;
-      document.getElementById("headerBalancePill").textContent = fmtMoney(balance);
-
-      const signOutBtn = document.getElementById("headerSignOutBtn");
-      if (p) signOutBtn.classList.remove("hidden");
-      else signOutBtn.classList.add("hidden");
-
-      document.getElementById("adminLockGlyph").textContent = state.adminUnlocked ? "🔓" : "🔒";
-      const pending = state.recharges.filter(r => r.status === "pending").length;
-      const badge = document.getElementById("pendingBadgeCount");
-      if (pending > 0 && state.adminUnlocked) {
-        badge.textContent = pending;
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
-      }
-    }
-
-    function renderAuctionView() {
-      const a = state.auction;
-      if (!a) return;
-
-      document.getElementById("productTitleEl").textContent = a.title;
-      document.getElementById("productDescEl").textContent = a.description;
-      document.getElementById("retailValueLabel").textContent = fmtMoney(a.retailPrice);
-      document.getElementById("productImageEl").src = a.imageUrl;
-      document.getElementById("currentPriceEl").textContent = fmtMoney(a.currentPrice);
-      document.getElementById("totalBidsEl").textContent = a.totalBids || 0;
-
-      const p = state.participant;
-      const leadingEl = document.getElementById("leadingBidderEl");
-      const youBadge = document.getElementById("leadingYouBadge");
-
-      if (!a.leadingUsername) {
-        leadingEl.textContent = "Sin pujas aún — sé el primero en pujar";
-        youBadge.classList.add("hidden");
-      } else {
-        leadingEl.textContent = `${a.leadingDisplayName || a.leadingUsername} (@${a.leadingUsername})`;
-        if (p && p.username === a.leadingUsername) youBadge.classList.remove("hidden");
-        else youBadge.classList.add("hidden");
-      }
-
-      const suspNotice = document.getElementById("auctionSuspendedNotice");
-      if (p && p.suspended) {
-        suspNotice.classList.remove("hidden");
-        document.getElementById("auctionSessionName").textContent = p.displayName || p.username;
-        document.getElementById("auctionSessionHandle").textContent = `@${p.username} • SUSPENDIDA`;
-        document.getElementById("auctionBalanceVal").textContent = fmtMoney(p.balance);
-        document.getElementById("auctionBidsAvailVal").textContent = Math.floor(Number(p.balance || 0) / BID_COST);
-        document.getElementById("auctionMyBidsVal").textContent = state.bids.filter(b => b.username === p.username).length;
-      } else if (p) {
-        suspNotice.classList.add("hidden");
-        const bal = Number(p.balance || 0);
-        document.getElementById("auctionSessionName").textContent = p.displayName || p.username;
-        document.getElementById("auctionSessionHandle").textContent = `@${p.username}`;
-        document.getElementById("auctionBalanceVal").textContent = fmtMoney(bal);
-        document.getElementById("auctionBidsAvailVal").textContent = Math.floor(bal / BID_COST);
-        document.getElementById("auctionMyBidsVal").textContent = state.bids.filter(b => b.username === p.username).length;
-      } else {
-        suspNotice.classList.add("hidden");
-        document.getElementById("auctionSessionName").textContent = "Sin sesión iniciada";
-        document.getElementById("auctionSessionHandle").textContent = "Entra en Mi Cuenta para pujar";
-        document.getElementById("auctionBalanceVal").textContent = "$0.00";
-        document.getElementById("auctionBidsAvailVal").textContent = "0";
-        document.getElementById("auctionMyBidsVal").textContent = "0";
-      }
-
-      // Lista de últimas pujas
-      const list = document.getElementById("liveBidsList");
-      if (state.bids.length === 0) {
-        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Aún no se han registrado pujas en esta ronda.</div>`;
-      } else {
-        list.innerHTML = state.bids.slice(0, 15).map(b => `
-          <div class="flex items-center justify-between bg-slate-950/85 border border-slate-800/90 px-3.5 py-2 rounded-xl text-xs">
-            <div class="min-w-0">
-              <strong class="text-white">${b.displayName || b.username}</strong>
-              <span class="text-slate-500 font-mono ml-1">@${b.username}</span>
-            </div>
-            <span class="font-mono font-black text-emerald-400">${fmtMoney(b.priceAfter)}</span>
-          </div>
-        `).join("");
-      }
-    }
-
-    function renderAccountView() {
-      const p = state.participant;
-      const gate = document.getElementById("authGateSection");
-      const personal = document.getElementById("personalAccountSection");
-
-      // Lista de cuentas registradas para autocompletar usuario
-      const usersListEl = document.getElementById("registeredUsersList");
-      if (state.users.length === 0) {
-        usersListEl.innerHTML = `<p class="text-xs text-slate-500">Aún no hay cuentas registradas. Crea la primera.</p>`;
-      } else {
-        usersListEl.innerHTML = state.users.map(u => `
-          <button type="button" onclick="window.app.prefillLogin('${u.username}')" class="w-full text-left flex items-center justify-between bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-2 rounded-xl text-xs transition">
-            <div>
-              <strong class="text-white block">${u.displayName || u.username}</strong>
-              <span class="font-mono text-slate-400">@${u.username}</span>
-            </div>
-            <span class="text-emerald-400 font-bold">Seleccionar →</span>
-          </button>
-        `).join("");
-      }
-
-      if (!p) {
-        gate.classList.remove("hidden");
-        personal.classList.add("hidden");
-        return;
-      }
-
-      gate.classList.add("hidden");
-      personal.classList.remove("hidden");
-
-      const bal = Number(p.balance || 0);
-      document.getElementById("accountBadgeUsername").textContent = `@${p.username}`;
-      document.getElementById("accountDisplayHeading").textContent = p.displayName || p.username;
-      document.getElementById("accountIdCaption").textContent = `Usuario registrado: ${p.username}`;
-      document.getElementById("accountBalanceEl").textContent = fmtMoney(bal);
-      document.getElementById("accountBidsAvailEl").textContent = Math.floor(bal / BID_COST);
-      document.getElementById("accountMyBidsEl").textContent = state.bids.filter(b => b.username === p.username).length;
-
-      const statusBadge = document.getElementById("accountBadgeStatus");
-      const suspAlert = document.getElementById("accountSuspendedAlert");
-      if (p.suspended) {
-        statusBadge.textContent = "⛔ Suspendida";
-        statusBadge.className = "px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-extrabold";
-        suspAlert.classList.remove("hidden");
-      } else {
-        statusBadge.textContent = "● Activa";
-        statusBadge.className = "px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold";
-        suspAlert.classList.add("hidden");
-      }
-
-      const aliasInput = document.getElementById("editAliasInput");
-      if (document.activeElement !== aliasInput) {
-        aliasInput.value = p.displayName || p.username;
-      }
-
-      // Historial de recargas personal
-      const myRecs = state.recharges.filter(r => r.username === p.username);
-      const recEl = document.getElementById("accountRechargesList");
-      if (myRecs.length === 0) {
-        recEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Sin solicitudes de recarga registradas.</div>`;
-      } else {
-        recEl.innerHTML = myRecs.map(r => {
-          const stMap = {
-            pending: `<span class="text-amber-300 font-bold">⏳ Pendiente</span>`,
-            approved: `<span class="text-emerald-400 font-bold">✅ Aprobada</span>`,
-            rejected: `<span class="text-rose-400 font-bold">❌ Rechazada</span>`
-          };
-          return `
-            <div class="bg-slate-950/90 border border-slate-800 px-3 py-2.5 rounded-xl text-xs flex items-center justify-between gap-2">
-              <div>
-                <strong class="font-mono text-white">${fmtMoney(r.amountUsd)}</strong>
-                <span class="text-slate-400 block">Ref: <span class="font-mono">${r.reference}</span></span>
-              </div>
-              ${stMap[r.status] || r.status}
-            </div>
-          `;
-        }).join("");
-      }
-
-      // Historial de pujas personal
-      const myBids = state.bids.filter(b => b.username === p.username);
-      const bidsEl = document.getElementById("accountBidsList");
-      if (myBids.length === 0) {
-        bidsEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Aún no has realizado pujas.</div>`;
-      } else {
-        bidsEl.innerHTML = myBids.slice(0, 20).map(b => `
-          <div class="bg-slate-950/90 border border-slate-800 px-3 py-2 rounded-xl text-xs flex items-center justify-between">
-            <span class="text-slate-300">Puja realizada (-$0.50)</span>
-            <span class="font-mono font-bold text-emerald-400">${fmtMoney(b.priceAfter)}</span>
-          </div>
-        `).join("");
-      }
-    }
-
-    function renderAdminView() {
-      if (!state.adminUnlocked) return;
-
-      const approvedSum = state.recharges
-        .filter(r => r.status === "approved")
-        .reduce((acc, r) => acc + Number(r.amountUsd || 0), 0);
-
-      const totalBids = state.auction ? Number(state.auction.totalBids || 0) : 0;
-      const pendingList = state.recharges.filter(r => r.status === "pending");
-
-      document.getElementById("admTotalRevenue").textContent = fmtMoney(approvedSum);
-      document.getElementById("admBidsRevenue").textContent = fmtMoney(totalBids * BID_COST);
-      document.getElementById("admTotalBidsCount").textContent = `${totalBids} pujas × $0.50`;
-      document.getElementById("admPendingCount").textContent = pendingList.length;
-      document.getElementById("admUsersCount").textContent = state.users.length;
-
-      // Lista recargas pendientes
-      const recContainer = document.getElementById("admRechargesList");
-      if (pendingList.length === 0) {
-        recContainer.innerHTML = `<p class="text-xs text-slate-500">No hay recargas pendientes por aprobar.</p>`;
-      } else {
-        recContainer.innerHTML = pendingList.map(r => `
-          <div class="bg-slate-950 border border-slate-800 p-3 rounded-2xl text-xs space-y-2">
-            <div class="flex justify-between items-center">
-              <strong class="text-white">@${r.username}</strong>
-              <span class="font-mono font-black text-emerald-400">${fmtMoney(r.amountUsd)} (${Math.floor(r.amountUsd / BID_COST)} pujas)</span>
-            </div>
-            <div class="text-slate-400">Ref. Pago Móvil: <strong class="font-mono text-amber-300">${r.reference}</strong></div>
-            <div class="flex gap-2">
-              <button type="button" onclick="window.app.approveRecharge('${r.id}', '${r.username}', ${r.amountUsd})" class="flex-1 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black">✅ Aprobar Saldo</button>
-              <button type="button" onclick="window.app.rejectRecharge('${r.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black">✕</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      // Lista de usuarios
-      const usersContainer = document.getElementById("admUsersList");
-      if (state.users.length === 0) {
-        usersContainer.innerHTML = `<p class="text-xs text-slate-500">Sin cuentas registradas.</p>`;
-      } else {
-        usersContainer.innerHTML = state.users.map(u => `
-          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-2xl text-xs flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <strong class="text-white">${u.displayName || u.username}</strong>
-              <span class="font-mono text-slate-400 ml-1">@${u.username}</span>
-              <div class="font-mono text-emerald-400 font-bold mt-0.5">
-                Saldo: ${fmtMoney(u.balance)} (${Math.floor(Number(u.balance || 0) / BID_COST)} pujas)
-                ${u.suspended ? '<span class="text-rose-400 ml-2">[SUSPENDIDA]</span>' : ''}
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="window.app.adminAdjustBalance('${u.username}', 2.50)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">+$2.50</button>
-              <button type="button" onclick="window.app.toggleUserSuspension('${u.username}', ${!u.suspended})" class="px-2.5 py-1.5 rounded-xl ${u.suspended ? 'bg-emerald-600 text-white' : 'bg-rose-600/80 text-white'} font-bold">
-                ${u.suspended ? 'Reactivar' : 'Suspender'}
-              </button>
-            </div>
-          </div>
-        `).join("");
-      }
-    }
-
-    // API pública en window.app
-    window.app = {
-      switchView(view) {
-        if (view === "admin" && !state.adminUnlocked) {
-          return this.openAdminOrPrompt();
-        }
-        state.currentView = view;
-        ["auction", "account", "admin"].forEach(v => {
-          const sec = document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`);
-          const btn = document.getElementById(`nav${v.charAt(0).toUpperCase() + v.slice(1)}Btn`);
-          if (v === view) {
-            sec.classList.remove("hidden");
-            btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-slate-950 shadow transition flex items-center gap-1.5";
-          } else {
-            sec.classList.add("hidden");
-            btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5";
-          }
-        });
-      },
-
-      openAdminOrPrompt() {
-        // Siempre exige desbloqueo independiente de la cuenta de participante
-        if (state.adminUnlocked) {
-          this.populateAdminForm();
-          this.switchView("admin");
-        } else {
-          document.getElementById("adminPinField").value = "";
-          document.getElementById("adminPinModal").classList.remove("hidden");
-          setTimeout(() => document.getElementById("adminPinField").focus(), 50);
-        }
-      },
-
-      verifyAdminPin() {
-        const pin = document.getElementById("adminPinField").value.trim();
-        if (pin !== ADMIN_PIN) {
-          return toast("PIN de administrador incorrecto.", "error");
-        }
-        state.adminUnlocked = true;
-        sessionStorage.setItem(SESSION_ADMIN_KEY, "1");
-        this.closeModal("adminPinModal");
-        this.populateAdminForm();
-        renderAll();
-        this.switchView("admin");
-        toast("Panel de administración desbloqueado.", "success");
-      },
-
-      lockAdminPanel() {
-        state.adminUnlocked = false;
-        sessionStorage.removeItem(SESSION_ADMIN_KEY);
-        renderAll();
-        this.switchView("auction");
-        toast("Panel Admin bloqueado.", "info");
-      },
-
-      populateAdminForm() {
-        if (!state.auction) return;
-        document.getElementById("admProdTitle").value = state.auction.title || "";
-        document.getElementById("admProdDesc").value = state.auction.description || "";
-        document.getElementById("admProdRetail").value = state.auction.retailPrice || 0;
-        document.getElementById("admDurationSec").value = state.auction.durationSec || 180;
-        document.getElementById("admProdImgUrl").value = state.auction.imageUrl || "";
-        document.getElementById("admImgPreview").src = state.auction.imageUrl || "";
-      },
-
-      previewAdminImage(url) {
-        if (url) document.getElementById("admImgPreview").src = url;
-      },
-
-      handleAdminImageFile(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById("admProdImgUrl").value = reader.result;
-          document.getElementById("admImgPreview").src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      },
-
-      async saveAdminProduct(resetRound) {
-        if (!state.adminUnlocked) return;
-        const durationSec = Math.max(15, Number(document.getElementById("admDurationSec").value) || 180);
-        const updates = {
-          title: document.getElementById("admProdTitle").value.trim() || "Producto en Subasta",
-          description: document.getElementById("admProdDesc").value.trim(),
-          retailPrice: Number(document.getElementById("admProdRetail").value) || 0,
-          imageUrl: document.getElementById("admProdImgUrl").value.trim(),
-          durationSec
-        };
-        if (resetRound) {
-          updates.currentPrice = 0.00;
-          updates.leadingUsername = "";
-          updates.leadingDisplayName = "";
-          updates.endTime = Date.now() + durationSec * 1000;
-        }
-        await updateDoc(auctionDocRef, updates);
-        toast(resetRound ? "Ronda reiniciada a $0.00." : "Producto actualizado.", "success");
-      },
-
-      async addAdminTime(extraSeconds) {
-        if (!state.adminUnlocked || !state.auction) return;
-        const base = Math.max(Date.now(), state.auction.endTime);
-        await updateDoc(auctionDocRef, { endTime: base + extraSeconds * 1000 });
-        toast(`Se agregaron +${extraSeconds}s al reloj.`, "success");
-      },
-
-      setAuthMode(mode) {
-        const isLogin = mode === "login";
-        document.getElementById("loginPanel").classList.toggle("hidden", !isLogin);
-        document.getElementById("registerPanel").classList.toggle("hidden", isLogin);
-        document.getElementById("modeLoginBtn").className = isLogin
-          ? "px-4 py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 transition"
-          : "px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:text-white transition";
-        document.getElementById("modeRegisterBtn").className = !isLogin
-          ? "px-4 py-2 rounded-xl text-xs font-black bg-sky-500 text-slate-950 transition"
-          : "px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:text-white transition";
-      },
-
-      prefillLogin(username) {
-        this.setAuthMode("login");
-        document.getElementById("loginUsername").value = username;
-        document.getElementById("loginPassword").focus();
-      },
-
-      jumpToNewAccountForm() {
-        this.signOutParticipant();
-        this.setAuthMode("register");
-      },
-
-      async registerParticipant() {
-        const username = document.getElementById("regUsername").value.trim().toLowerCase().replace(/\s+/g, "_");
-        const displayName = document.getElementById("regDisplayName").value.trim() || username;
-        const pass = document.getElementById("regPassword").value;
-        const pass2 = document.getElementById("regPasswordConfirm").value;
-
-        if (!username || username.length < 3) return toast("El usuario debe tener al menos 3 caracteres.", "error");
-        if (!pass || pass.length < 4) return toast("La contraseña debe tener al menos 4 caracteres.", "error");
-        if (pass !== pass2) return toast("Las contraseñas no coinciden.", "error");
-
-        const userRef = doc(db, "users", username);
-        const snap = await getDoc(userRef);
-        if (snap.exists()) return toast("Ese usuario ya está registrado.", "error");
-
-        // Saldo estrictamente en $0.00 al crear cuenta nueva
-        await setDoc(userRef, {
-          username,
-          displayName,
-          password: pass,
-          balance: 0.00,
-          suspended: false,
-          createdAt: Date.now()
-        });
-
-        localStorage.setItem(SESSION_USER_KEY, username);
-        toast("Cuenta creada con saldo $0.00 (0 pujas).", "success");
-      },
-
-      async loginParticipant() {
-        const username = document.getElementById("loginUsername").value.trim().toLowerCase();
-        const pass = document.getElementById("loginPassword").value;
-        if (!username || !pass) return toast("Ingresa usuario y contraseña.", "error");
-
-        const snap = await getDoc(doc(db, "users", username));
-        if (!snap.exists() || snap.data().password !== pass) {
-          return toast("Usuario o contraseña incorrectos.", "error");
-        }
-
-        localStorage.setItem(SESSION_USER_KEY, username);
-        state.participant = { id: snap.id, ...snap.data() };
-        renderAll();
-        toast(`Bienvenido, ${snap.data().displayName || username}.`, "success");
-      },
-
-      signOutParticipant() {
-        localStorage.removeItem(SESSION_USER_KEY);
-        state.participant = null;
-        renderAll();
-        toast("Sesión cerrada.", "info");
-      },
-
-      async saveProfileAlias() {
-        if (!state.participant) return;
-        const alias = document.getElementById("editAliasInput").value.trim();
-        if (!alias) return toast("Escribe un nombre visible.", "error");
-        await updateDoc(doc(db, "users", state.participant.username), { displayName: alias });
-        toast("Nombre visible actualizado.", "success");
-      },
-
-      async changeParticipantPassword() {
-        if (!state.participant) return;
-        const newPass = document.getElementById("newPasswordInput").value;
-        if (!newPass || newPass.length < 4) return toast("La nueva contraseña debe tener mínimo 4 caracteres.", "error");
-        await updateDoc(doc(db, "users", state.participant.username), { password: newPass });
-        document.getElementById("newPasswordInput").value = "";
-        toast("Contraseña actualizada.", "success");
-      },
-
-      openRechargeModal() {
-        if (!state.participant) {
-          this.switchView("account");
-          return toast("Inicia sesión o crea una cuenta para solicitar recarga.", "info");
-        }
-        if (state.participant.suspended) {
-          return toast("Tu cuenta está suspendida.", "error");
-        }
-        document.getElementById("rechargeModal").classList.remove("hidden");
-      },
-
-      closeModal(id) {
-        document.getElementById(id).classList.add("hidden");
-      },
-
-      async submitRechargeRequest() {
-        if (!state.participant) return;
-        const amountUsd = Number(document.getElementById("recAmountSelect").value);
-        const reference = document.getElementById("recRefInput").value.trim();
-        if (!reference || reference.length < 4) {
-          return toast("Ingresa el número de referencia válido.", "error");
-        }
-
-        await addDoc(collection(db, "recharges"), {
-          username: state.participant.username,
-          amountUsd,
-          reference,
-          status: "pending",
-          createdAt: Date.now()
-        });
-
-        document.getElementById("recRefInput").value = "";
-        this.closeModal("rechargeModal");
-        toast("Solicitud enviada. Espera la aprobación del administrador.", "success");
-      },
-
-      async submitBid() {
-        const p = state.participant;
-        const a = state.auction;
-        if (!p) {
-          this.switchView("account");
-          return toast("Inicia sesión en Mi Cuenta para poder pujar.", "info");
-        }
-        if (p.suspended) return toast("Cuenta suspendida.", "error");
-        if (!a || a.endTime <= Date.now()) return toast("La ronda ya finalizó.", "error");
-
-        const currentBal = Number(p.balance || 0);
-        if (currentBal < BID_COST) {
-          this.openRechargeModal();
-          return toast("Saldo insuficiente ($0.50 por puja). Solicita una recarga.", "error");
-        }
-
-        const nextPrice = Number((Number(a.currentPrice || 0) + BID_INCREMENT).toFixed(2));
-        const nextBal = Number((currentBal - BID_COST).toFixed(2));
-
-        // Si quedan menos de 15 segundos, extiende a 15s para evitar cierres instantáneos
-        const nextEndTime = (a.endTime - Date.now() < 15000) ? Date.now() + 15000 : a.endTime;
-
-        await updateDoc(doc(db, "users", p.username), { balance: nextBal });
-        await updateDoc(auctionDocRef, {
-          currentPrice: nextPrice,
-          totalBids: increment(1),
-          leadingUsername: p.username,
-          leadingDisplayName: p.displayName || p.username,
-          endTime: nextEndTime
-        });
-        await addDoc(collection(db, "bids"), {
-          username: p.username,
-          displayName: p.displayName || p.username,
-          cost: BID_COST,
-          priceAfter: nextPrice,
-          timestamp: Date.now()
-        });
-
-        toast(`¡Puja registrada! Precio visible: ${fmtMoney(nextPrice)}`, "success");
-      },
-
-      async approveRecharge(docId, username, amountUsd) {
-        if (!state.adminUnlocked) return;
-        await updateDoc(doc(db, "recharges", docId), { status: "approved" });
-        await updateDoc(doc(db, "users", username), { balance: increment(Number(amountUsd)) });
-        toast(`Recarga de ${fmtMoney(amountUsd)} acreditada a @${username}.`, "success");
-      },
-
-      async rejectRecharge(docId) {
-        if (!state.adminUnlocked) return;
-        await updateDoc(doc(db, "recharges", docId), { status: "rejected" });
-        toast("Solicitud rechazada.", "info");
-      },
-
-      async adminAdjustBalance(username, delta) {
-        if (!state.adminUnlocked) return;
-        await updateDoc(doc(db, "users", username), { balance: increment(delta) });
-        toast(`Saldo ajustado (+${fmtMoney(delta)}) a @${username}.`, "success");
-      },
-
-      async toggleUserSuspension(username, suspended) {
-        if (!state.adminUnlocked) return;
-        await updateDoc(doc(db, "users", username), { suspended });
-        toast(suspended ? `Cuenta @${username} suspendida.` : `Cuenta @${username} reactivada.`, "info");
-      }
-    };
-
-    initCloudState();
-  </script>
-</body>
-</html>

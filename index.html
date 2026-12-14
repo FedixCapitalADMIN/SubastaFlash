@@ -184,19 +184,37 @@
             </div>
           </div>
 
-          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-xl">👑</span>
-              <div class="min-w-0">
-                <span class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Última Puja / Líder Actual</span>
-                <span id="leadingBidderEl" class="text-sm sm:text-base font-extrabold text-white truncate block">
-                  Sin pujas aún — sé el primero en pujar
-                </span>
+          <!-- Fila inferior: Líder actual a la izquierda + Ganador a un lado a la derecha -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl shrink-0">👑</span>
+                <div class="min-w-0">
+                  <span class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Última Puja / Líder Actual</span>
+                  <span id="leadingBidderEl" class="text-sm font-extrabold text-white truncate block">
+                    Sin pujas aún — sé el primero en pujar
+                  </span>
+                </div>
               </div>
+              <span id="leadingYouBadge" class="hidden shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold">
+                Vas ganando
+              </span>
             </div>
-            <span id="leadingYouBadge" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
-              Vas ganando
-            </span>
+
+            <div id="winnerBoxEl" class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-xl shrink-0">🏆</span>
+                <div class="min-w-0">
+                  <span id="winnerLabelEl" class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Ganador de la Ronda</span>
+                  <span id="winnerNameEl" class="text-sm font-bold text-slate-400 truncate block">
+                    Al cerrar el cronómetro
+                  </span>
+                </div>
+              </div>
+              <span id="winnerPriceBadgeEl" class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono text-xs font-black">
+                $0.00
+              </span>
+            </div>
           </div>
         </div>
 
@@ -763,6 +781,40 @@
       return `$${Number(n || 0).toFixed(2)}`;
     }
 
+    function renderWinnerBox() {
+      const a = state.auction;
+      const box = document.getElementById("winnerBoxEl");
+      const label = document.getElementById("winnerLabelEl");
+      const nameEl = document.getElementById("winnerNameEl");
+      const badge = document.getElementById("winnerPriceBadgeEl");
+      if (!a || !box || !label || !nameEl || !badge) return;
+
+      const isFinished = a.endTime <= Date.now();
+      if (isFinished && a.leadingUsername) {
+        box.className = "rounded-2xl bg-amber-500/15 border border-amber-400/50 px-4 py-3.5 flex items-center justify-between gap-3 transition";
+        label.textContent = "Ganador de la Ronda";
+        label.className = "block text-[11px] uppercase tracking-wider font-bold text-amber-300";
+        nameEl.textContent = `${a.leadingDisplayName || a.leadingUsername} (@${a.leadingUsername})`;
+        nameEl.className = "text-sm font-black text-white truncate block";
+        badge.textContent = fmtMoney(a.currentPrice);
+        badge.classList.remove("hidden");
+      } else if (isFinished && !a.leadingUsername) {
+        box.className = "rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3 transition";
+        label.textContent = "Ganador de la Ronda";
+        label.className = "block text-[11px] uppercase tracking-wider font-bold text-slate-400";
+        nameEl.textContent = "Sin ganador (0 pujas)";
+        nameEl.className = "text-sm font-bold text-slate-400 truncate block";
+        badge.classList.add("hidden");
+      } else {
+        box.className = "rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3 transition";
+        label.textContent = "Ganador de la Ronda";
+        label.className = "block text-[11px] uppercase tracking-wider font-bold text-slate-400";
+        nameEl.textContent = "Al cerrar el cronómetro";
+        nameEl.className = "text-sm font-bold text-slate-400 truncate block";
+        badge.classList.add("hidden");
+      }
+    }
+
     async function initCloudState() {
       try {
         const snap = await getDoc(auctionDocRef);
@@ -861,6 +913,8 @@
         bidBtn.disabled = false;
         bidBtn.classList.remove("opacity-60", "cursor-not-allowed");
       }
+
+      renderWinnerBox();
     }, 300);
 
     function renderAll() {
@@ -913,6 +967,8 @@
         if (p && p.username === a.leadingUsername) youBadge.classList.remove("hidden");
         else youBadge.classList.add("hidden");
       }
+
+      renderWinnerBox();
 
       const suspNotice = document.getElementById("auctionSuspendedNotice");
       if (p) {

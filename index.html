@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubastaFlash — Subastas en Vivo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b0f19; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .pulse-bid { animation: pulseBid 0.45s ease; }
+    @keyframes pulseBid {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); color: #34d399; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior -->
+  <header class="glass sticky top-0 z-40 px-4 py-3 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">⚡</span>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-amber-400">SubastaFlash</h1>
+          <p class="text-[11px] text-slate-400">Subastas en tiempo real • Venezuela</p>
+        </div>
+      </div>
+
+      <div id="userBar" class="flex flex-wrap items-center gap-2">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- Banner Estado Conexión -->
+    <div id="statusBanner" class="text-xs px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+      <span id="connStatus" class="text-emerald-400 font-medium">● Conectando a Firebase Firestore...</span>
+      <button onclick="openAdminModal()" class="text-slate-400 hover:text-amber-400 underline">Panel Admin</button>
+    </div>
+
+    <!-- Sección de Subasta Activa -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Tarjeta Producto Principal -->
+      <div class="lg:col-span-2 glass rounded-2xl p-5 flex flex-col md:flex-row gap-6 items-center">
+        <div class="w-full md:w-64 h-64 rounded-xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0">
+          <img id="auctionImg" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Producto" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="flex-1 w-full space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span id="auctionBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">EN VIVO</span>
+            <span class="text-xs text-slate-400">Valor comercial: <strong id="retailPrice" class="text-slate-200">$120.00</strong></span>
+          </div>
+
+          <div>
+            <h2 id="auctionTitle" class="text-2xl font-bold text-white">Smartwatch Deportivo Pro</h2>
+            <p id="auctionDesc" class="text-sm text-slate-400 mt-1">Pantalla AMOLED, resistente al agua, batería de 10 días. Envío nacional asegurado.</p>
+          </div>
+
+          <!-- Precio Actual y Cronómetro -->
+          <div class="grid grid-cols-2 gap-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+            <div>
+              <p class="text-xs text-slate-400 uppercase">Precio Subasta</p>
+              <p id="currentPrice" class="text-3xl font-black text-emerald-400 mt-0.5">$0.00</p>
+              <p class="text-xs text-slate-400 mt-1">Líder: <strong id="highestBidder" class="text-amber-300">Sin pujas</strong></p>
+            </div>
+
+            <div class="text-right flex flex-col justify-between">
+              <p class="text-xs text-slate-400 uppercase">Tiempo Restante</p>
+              <p id="timerDisplay" class="text-3xl font-mono font-black text-amber-400 mt-0.5">00:30</p>
+              <p class="text-[11px] text-slate-500 mt-1">Cada puja suma +$0.05 y reinicia reloj</p>
+            </div>
+          </div>
+
+          <!-- Botón de Puja -->
+          <div class="pt-1">
+            <button id="bidBtn" onclick="placeBid()" class="w-full py-3.5 px-6 rounded-xl font-extrabold text-base bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition active:scale-[0.99]">
+              ⚡ PUJAR AHORA (1 Puja)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historial de Pujas y Recarga -->
+      <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-5">
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Últimas Pujas en Vivo</h3>
+          <div id="bidHistory" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-sm">
+            <p class="text-slate-500 text-xs">Aún no hay pujas registradas.</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 space-y-2">
+          <p class="text-xs text-slate-400">¿Necesitas pujas para participar?</p>
+          <button onclick="openRechargeModal()" class="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white transition">
+            💳 Recargar Pujas (Pago Móvil)
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Modal Auth (Registro / Login) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-700">
+      <div class="flex justify-between items-center">
+        <h3 id="authTitle" class="text-lg font-bold text-white">Ingresar a SubastaFlash</h3>
+        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Nombre de Usuario</label>
+          <input id="authUser" type="text" placeholder="Ej: CarlosV" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Contraseña</label>
+          <input id="authPass" type="password" placeholder="••••••" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm" />
+        </div>
+        <p id="authNote" class="text-[11px] text-slate-400">Las cuentas nuevas inician con saldo $0.00 (0 pujas).</p>
+        <div class="flex gap-2 pt-2">
+          <button onclick="handleAuth('login')" class="flex-1 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Entrar</button>
+          <button onclick="handleAuth('register')" class="flex-1 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-600">Crear Cuenta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Recarga Pago Móvil -->
+  <div id="rechargeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-700">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-bold text-emerald-400">Recargar Pujas — Pago Móvil</h3>
+        <button onclick="closeModal('rechargeModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs space-y-1.5">
+        <p class="text-slate-400 uppercase font-bold">Datos Oficiales Pago Móvil:</p>
+        <p>🏦 Banco: <strong class="text-white">Mercantil (0105)</strong></p>
+        <p>📱 Teléfono: <strong class="text-white">0412-0701747</strong></p>
+        <p>🪪 Cédula: <strong class="text-white">V-17.006.718</strong></p>
+        <p class="text-amber-300 pt-1">Tarifa: $1.00 = 10 Pujas ($0.10 c/u)</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Paquete a solicitar</label>
+          <select id="recPackage" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm">
+            <option value="10|1">10 Pujas — $1.00</option>
+            <option value="25|2.5">25 Pujas — $2.50</option>
+            <option value="50|5">50 Pujas — $5.00</option>
+            <option value="100|10">100 Pujas — $10.00</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Últimos 4-6 dígitos de Referencia</label>
+          <input id="recRef" type="text" placeholder="Ej: 482910" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm" />
+        </div>
+        <button onclick="submitRecharge()" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">
+          Reportar Pago para Aprobación
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panel Admin -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass rounded-2xl max-w-4xl w-full p-6 space-y-5 border border-slate-700 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-amber-400">🛠️ Panel de Administración — SubastaFlash</h3>
+        <button onclick="closeModal('adminModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="adminLoginBox" class="space-y-3 max-w-sm mx-auto py-4">
+        <label class="block text-xs text-slate-400">Ingresa el PIN de Administrador</label>
+        <input id="adminPinInput" type="password" placeholder="PIN" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm" />
+        <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">Acceder al Panel</button>
+      </div>
+
+      <!-- Contenido Admin -->
+      <div id="adminContent" class="hidden space-y-6">
+        
+        <!-- Métricas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">Ingresos Aprobados</p>
+            <p id="statRevenue" class="text-xl font-bold text-emerald-400">$0.00</p>
+          </div>
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">Pujas Consumidas</p>
+            <p id="statBidsUsed" class="text-xl font-bold text-amber-400">0</p>
+          </div>
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">Usuarios Registrados</p>
+            <p id="statUsers" class="text-xl font-bold text-white">0</p>
+          </div>
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-[11px] text-slate-400">Recargas Pendientes</p>
+            <p id="statPending" class="text-xl font-bold text-rose-400">0</p>
+          </div>
+        </div>
+
+        <!-- Editar Producto / Subasta -->
+        <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-white">Configurar Producto en Subasta</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Nombre del Producto</label>
+              <input id="admProdTitle" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Valor Comercial ($)</label>
+              <input id="admProdRetail" type="number" step="0.01" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs text-slate-400 mb-1">Descripción</label>
+              <input id="admProdDesc" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">URL de Imagen o Subir Archivo</label>
+              <input id="admProdImgUrl" type="text" placeholder="https://..." oninput="previewAdminImg(this.value)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white mb-2" />
+              <input id="admProdImgFile" type="file" accept="image/*" onchange="handleImageUpload(event)" class="text-xs text-slate-400" />
+            </div>
+            <div class="flex items-center gap-3">
+              <img id="admImgPreview" src="" alt="Vista previa" class="w-20 h-20 rounded-lg object-cover bg-slate-900 border border-slate-700" />
+              <div class="space-y-2 flex-1">
+                <button onclick="saveProductConfig(false)" class="w-full py-2 px-3 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">Actualizar Datos</button>
+                <button onclick="saveProductConfig(true)" class="w-full py-2 px-3 rounded-lg bg-rose-600 text-white font-bold text-xs">Reiniciar Subasta a $0.00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solicitudes de Recarga -->
+        <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-white">Recargas Pago Móvil Pendientes</h4>
+          <div id="adminRechargesList" class="space-y-2 text-xs">
+            <p class="text-slate-500">No hay solicitudes pendientes.</p>
+          </div>
+        </div>
+
+        <!-- Lista de Usuarios -->
+        <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-3">
+          <h4 class="text-sm font-bold text-white">Gestión de Usuarios</h4>
+          <div id="adminUsersList" class="space-y-2 text-xs max-h-48 overflow-y-auto"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+      collection, onSnapshot, query, orderBy, limit, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD3HQugE7pRQJGnceHoyicdmosqmtaknn0",
+      authDomain: "subastaflash-2d014.firebaseapp.com",
+      projectId: "subastaflash-2d014",
+      storageBucket: "subastaflash-2d014.firebasestorage.app",
+      messagingSenderId: "112177993107",
+      appId: "1:112177993107:web:5269954af12fdfe32f4466"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ADMIN_PIN = "ADMIN2026";
+    let currentUser = JSON.parse(localStorage.getItem("sf_user") || "null");
+    let auctionState = null;
+    let timerInterval = null;
+
+    const auctionRef = doc(db, "system", "active_auction");
+
+    // Inicializar documento de subasta si no existe
+    async function initAuctionDoc() {
+      try {
+        const snap = await getDoc(auctionRef);
+        if (!snap.exists()) {
+          await setDoc(auctionRef, {
+            title: "Smartwatch Deportivo Pro",
+            description: "Pantalla AMOLED, resistente al agua, batería de 10 días. Envío nacional asegurado.",
+            retailPrice: 120.00,
+            imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+            currentPrice: 0.00,
+            highestBidder: "Sin pujas",
+            totalBids: 0,
+            totalRevenue: 0,
+            endTime: Date.now() + 30000,
+            status: "active"
+          });
+        }
+        document.getElementById("connStatus").textContent = "● Conectado en vivo a SubastaFlash";
+      } catch (e) {
+        document.getElementById("connStatus").textContent = "● Error de conexión: revisa reglas de Firestore";
+        document.getElementById("connStatus").className = "text-rose-400 font-medium";
+      }
+    }
+
+    // Escuchar subasta en tiempo real
+    onSnapshot(auctionRef, (snap) => {
+      if (!snap.exists()) return;
+      auctionState = snap.data();
+      renderAuction();
+    });
+
+    function renderAuction() {
+      if (!auctionState) return;
+      document.getElementById("auctionTitle").textContent = auctionState.title;
+      document.getElementById("auctionDesc").textContent = auctionState.description;
+      document.getElementById("retailPrice").textContent = `$${Number(auctionState.retailPrice).toFixed(2)}`;
+      document.getElementById("auctionImg").src = auctionState.imageUrl;
+
+      const priceEl = document.getElementById("currentPrice");
+      priceEl.textContent = `$${Number(auctionState.currentPrice).toFixed(2)}`;
+      priceEl.classList.remove("pulse-bid");
+      void priceEl.offsetWidth;
+      priceEl.classList.add("pulse-bid");
+
+      document.getElementById("highestBidder").textContent = auctionState.highestBidder || "Sin pujas";
+      document.getElementById("statBidsUsed").textContent = auctionState.totalBids || 0;
+      document.getElementById("statRevenue").textContent = `$${Number(auctionState.totalRevenue || 0).toFixed(2)}`;
+    }
+
+    // Cronómetro local sincronizado con endTime
+    setInterval(() => {
+      if (!auctionState) return;
+      const diff = Math.max(0, Math.floor((auctionState.endTime - Date.now()) / 1000));
+      const mins = String(Math.floor(diff / 60)).padStart(2, "0");
+      const secs = String(diff % 60).padStart(2, "0");
+      const timerEl = document.getElementById("timerDisplay");
+      const badgeEl = document.getElementById("auctionBadge");
+      const bidBtn = document.getElementById("bidBtn");
+
+      timerEl.textContent = `${mins}:${secs}`;
+
+      if (diff === 0 && auctionState.highestBidder !== "Sin pujas") {
+        badgeEl.textContent = "FINALIZADA";
+        badgeEl.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30";
+        bidBtn.disabled = true;
+        bidBtn.textContent = `🏆 Ganador: ${auctionState.highestBidder}`;
+      } else {
+        badgeEl.textContent = "EN VIVO";
+        badgeEl.className = "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        bidBtn.disabled = false;
+        bidBtn.textContent = "⚡ PUJAR AHORA (1 Puja)";
+      }
+    }, 300);
+
+    // Historial de pujas en vivo
+    const bidsQuery = query(collection(db, "bids"), orderBy("timestamp", "desc"), limit(12));
+    onSnapshot(bidsQuery, (snapshot) => {
+      const container = document.getElementById("bidHistory");
+      if (snapshot.empty) {
+        container.innerHTML = `<p class="text-slate-500 text-xs">Aún no hay pujas registradas.</p>`;
+        return;
+      }
+      container.innerHTML = snapshot.docs.map(d => {
+        const b = d.data();
+        return `
+          <div class="flex justify-between items-center bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800/80">
+            <span class="font-semibold text-amber-300">${b.username}</span>
+            <span class="font-mono text-emerald-400 font-bold">$${Number(b.price).toFixed(2)}</span>
+          </div>
+        `;
+      }).join("");
+    });
+
+    // Barra de usuario y sincronización de saldo
+    let unsubUser = null;
+    function syncUserBar() {
+      const bar = document.getElementById("userBar");
+      if (!currentUser) {
+        bar.innerHTML = `
+          <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+            Entrar / Crear Cuenta
+          </button>
+        `;
+        return;
+      }
+
+      if (unsubUser) unsubUser();
+      unsubUser = onSnapshot(doc(db, "users", currentUser.username), (snap) => {
+        if (!snap.exists()) return;
+        const u = snap.data();
+        currentUser = u;
+        localStorage.setItem("sf_user", JSON.stringify(u));
+        bar.innerHTML = `
+          <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs flex items-center gap-3">
+            <span>👤 <strong class="text-white">${u.username}</strong></span>
+            <span class="text-emerald-400 font-bold">⚡ ${u.bids} pujas ($${(u.bids * 0.10).toFixed(2)})</span>
+          </div>
+          <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">Salir</button>
+        `;
+      });
+    }
+
+    // Funciones globales para UI
+    window.openAuthModal = () => document.getElementById("authModal").classList.remove("hidden");
+    window.openRechargeModal = () => {
+      if (!currentUser) return openAuthModal();
+      document.getElementById("rechargeModal").classList.remove("hidden");
+    };
+    window.openAdminModal = () => {
+      document.getElementById("adminModal").classList.remove("hidden");
+      if (auctionState) {
+        document.getElementById("admProdTitle").value = auctionState.title;
+        document.getElementById("admProdRetail").value = auctionState.retailPrice;
+        document.getElementById("admProdDesc").value = auctionState.description;
+        document.getElementById("admProdImgUrl").value = auctionState.imageUrl;
+        document.getElementById("admImgPreview").src = auctionState.imageUrl;
+      }
+    };
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    window.handleAuth = async (mode) => {
+      const username = document.getElementById("authUser").value.trim();
+      const password = document.getElementById("authPass").value.trim();
+      if (!username || !password) return alert("Completa usuario y contraseña.");
+
+      const userRef = doc(db, "users", username);
+      const snap = await getDoc(userRef);
+
+      if (mode === "register") {
+        if (snap.exists()) return alert("Ese usuario ya existe. Elige otro o inicia sesión.");
+        const newUser = { username, password, bids: 0, createdAt: Date.now() };
+        await setDoc(userRef, newUser);
+        currentUser = newUser;
+      } else {
+        if (!snap.exists() || snap.data().password !== password) {
+          return alert("Usuario o contraseña incorrectos.");
+        }
+        currentUser = snap.data();
+      }
+
+      localStorage.setItem("sf_user", JSON.stringify(currentUser));
+      closeModal("authModal");
+      syncUserBar();
+    };
+
+    window.logoutUser = () => {
+      if (unsubUser) unsubUser();
+      currentUser = null;
+      localStorage.removeItem("sf_user");
+      syncUserBar();
+    };
+
+    window.placeBid = async () => {
+      if (!currentUser) return openAuthModal();
+      if ((currentUser.bids || 0) <= 0) {
+        alert("No tienes pujas disponibles ($0.00). Recarga mediante Pago Móvil para participar.");
+        return openRechargeModal();
+      }
+
+      const newPrice = Number((Number(auctionState.currentPrice) + 0.05).toFixed(2));
+      await updateDoc(doc(db, "users", currentUser.username), { bids: increment(-1) });
+      await updateDoc(auctionRef, {
+        currentPrice: newPrice,
+        highestBidder: currentUser.username,
+        totalBids: increment(1),
+        endTime: Date.now() + 20000
+      });
+      await addDoc(collection(db, "bids"), {
+        username: currentUser.username,
+        price: newPrice,
+        timestamp: Date.now()
+      });
+    };
+
+    window.submitRecharge = async () => {
+      if (!currentUser) return openAuthModal();
+      const ref = document.getElementById("recRef").value.trim();
+      if (!ref) return alert("Ingresa el número de referencia del Pago Móvil.");
+      const [bidsStr, usdStr] = document.getElementById("recPackage").value.split("|");
+
+      await addDoc(collection(db, "recharges"), {
+        username: currentUser.username,
+        bids: Number(bidsStr),
+        amountUsd: Number(usdStr),
+        reference: ref,
+        status: "pending",
+        createdAt: Date.now()
+      });
+
+      document.getElementById("recRef").value = "";
+      closeModal("rechargeModal");
+      alert("Reporte enviado. El administrador acreditará tus pujas al verificar el Pago Móvil.");
+    };
+
+    // Funciones Admin
+    window.verifyAdminPin = () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) return alert("PIN incorrecto.");
+      document.getElementById("adminLoginBox").classList.add("hidden");
+      document.getElementById("adminContent").classList.remove("hidden");
+      loadAdminListeners();
+    };
+
+    window.previewAdminImg = (url) => {
+      if (url) document.getElementById("admImgPreview").src = url;
+    };
+
+    window.handleImageUpload = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("admProdImgUrl").value = reader.result;
+        document.getElementById("admImgPreview").src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.saveProductConfig = async (resetAuction) => {
+      const updates = {
+        title: document.getElementById("admProdTitle").value.trim(),
+        retailPrice: Number(document.getElementById("admProdRetail").value) || 0,
+        description: document.getElementById("admProdDesc").value.trim(),
+        imageUrl: document.getElementById("admProdImgUrl").value.trim()
+      };
+      if (resetAuction) {
+        updates.currentPrice = 0.00;
+        updates.highestBidder = "Sin pujas";
+        updates.endTime = Date.now() + 30000;
+      }
+      await updateDoc(auctionRef, updates);
+      alert(resetAuction ? "Subasta reiniciada a $0.00." : "Producto actualizado.");
+    };
+
+    function loadAdminListeners() {
+      onSnapshot(collection(db, "recharges"), (snap) => {
+        const list = document.getElementById("adminRechargesList");
+        const pending = snap.docs.filter(d => d.data().status === "pending");
+        document.getElementById("statPending").textContent = pending.length;
+
+        if (pending.length === 0) {
+          list.innerHTML = `<p class="text-slate-500">No hay solicitudes pendientes.</p>`;
+          return;
+        }
+        list.innerHTML = pending.map(d => {
+          const r = d.data();
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+              <div>
+                <strong class="text-white">${r.username}</strong> • +${r.bids} pujas ($${r.amountUsd.toFixed(2)}) • Ref: <span class="text-amber-300 font-mono">${r.reference}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="approveRecharge('${d.id}', '${r.username}', ${r.bids}, ${r.amountUsd})" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Aprobar</button>
+                <button onclick="rejectRecharge('${d.id}')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">Rechazar</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        document.getElementById("statUsers").textContent = snap.size;
+        const list = document.getElementById("adminUsersList");
+        list.innerHTML = snap.docs.map(d => {
+          const u = d.data();
+          return `
+            <div class="flex items-center justify-between bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+              <span><strong class="text-white">${u.username}</strong> — ${u.bids} pujas</span>
+              <button onclick="giftBids('${u.username}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300">+5 Pujas</button>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    window.approveRecharge = async (docId, username, bids, amountUsd) => {
+      await updateDoc(doc(db, "recharges", docId), { status: "approved" });
+      await updateDoc(doc(db, "users", username), { bids: increment(bids) });
+      await updateDoc(auctionRef, { totalRevenue: increment(amountUsd) });
+    };
+
+    window.rejectRecharge = async (docId) => {
+      await updateDoc(doc(db, "recharges", docId), { status: "rejected" });
+    };
+
+    window.giftBids = async (username) => {
+      await updateDoc(doc(db, "users", username), { bids: increment(5) });
+    };
+
+    initAuctionDoc();
+    syncUserBar();
+  </script>
+</body>
+</html>

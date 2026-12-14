@@ -113,7 +113,6 @@
     <!-- ===================================================================== -->
     <section id="viewAuction" class="space-y-6 animate-in">
 
-      <!-- Aviso si la cuenta activa está suspendida -->
       <div id="auctionSuspendedNotice" class="hidden rounded-2xl bg-rose-500/15 border border-rose-500/40 p-4 text-xs sm:text-sm text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <strong class="text-rose-300 uppercase">⛔ Cuenta Suspendida:</strong> Tu cuenta ha sido suspendida por administración y no puede pujar ni recargar en este momento.
@@ -123,7 +122,6 @@
         </button>
       </div>
 
-      <!-- Regla transparente de cobro por puja -->
       <div class="rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900/90 to-emerald-500/10 border border-amber-500/30 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-start gap-3">
           <span class="text-xl leading-none mt-0.5">📢</span>
@@ -172,7 +170,6 @@
                   </span>
                 </div>
 
-                <!-- Cronómetro de solo lectura para participantes -->
                 <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3.5">
                   <div class="flex items-center justify-between gap-1">
                     <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Tiempo Restante</span>
@@ -187,7 +184,6 @@
             </div>
           </div>
 
-          <!-- Postor líder actual -->
           <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-4 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <span class="text-xl">👑</span>
@@ -266,7 +262,6 @@
     <!-- ===================================================================== -->
     <section id="viewAccount" class="hidden space-y-6 animate-in">
 
-      <!-- Acceso / Registro con Usuario y Contraseña -->
       <div id="authGateSection" class="panel-card rounded-3xl p-5 sm:p-7 border border-emerald-500/30 shadow-2xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div>
@@ -291,82 +286,66 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-7">
-            <!-- Formulario Iniciar Sesión -->
-            <div id="loginPanel" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-base font-black text-white">🔑 Entrar a tu Cuenta</h3>
-                <span class="text-[11px] font-bold text-emerald-400">Recupera saldo y pujas</span>
-              </div>
-
-              <div>
-                <label for="loginUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario</label>
-                <input id="loginUsername" type="text" autocomplete="username" placeholder="Ej. maria_pujas" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
-              </div>
-
-              <div>
-                <label for="loginPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña</label>
-                <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
-              </div>
-
-              <button type="button" onclick="window.app.loginParticipant()" class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
-                🔓 Iniciar Sesión
-              </button>
+        <div class="max-w-xl mx-auto w-full">
+          <!-- Formulario Iniciar Sesión -->
+          <div id="loginPanel" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-black text-white">🔑 Entrar a tu Cuenta</h3>
+              <span class="text-[11px] font-bold text-emerald-400">Recupera saldo y pujas</span>
             </div>
 
-            <!-- Formulario Crear Cuenta Nueva -->
-            <div id="registerPanel" class="hidden rounded-2xl bg-slate-950/90 border border-sky-500/35 p-5 space-y-4">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <h3 class="text-base font-black text-white">✨ Crear Cuenta Nueva</h3>
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-black">
-                  Arranca en $0.00 • 0 pujas libres
-                </span>
-              </div>
-
-              <div>
-                <label for="regUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario <span class="text-rose-400">*</span></label>
-                <input id="regUsername" type="text" maxlength="28" autocomplete="username" placeholder="Ej. luis_2026" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-sky-400" />
-              </div>
-
-              <div>
-                <label for="regDisplayName" class="block text-xs font-bold text-slate-300 mb-1.5">Nombre visible (opcional)</label>
-                <input id="regDisplayName" type="text" maxlength="32" placeholder="Ej. Luis Castellano" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="regPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña <span class="text-rose-400">*</span></label>
-                  <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label for="regPasswordConfirm" class="block text-xs font-bold text-slate-300 mb-1.5">Confirmar contraseña <span class="text-rose-400">*</span></label>
-                  <input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
-                Cada cuenta nueva comienza estrictamente con <strong>$0.00 (0 pujas)</strong> y sin recargas automáticas.
-              </div>
-
-              <button type="button" onclick="window.app.registerParticipant()" class="w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
-                ✅ Crear Cuenta ($0.00)
-              </button>
+            <div>
+              <label for="loginUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario</label>
+              <input id="loginUsername" type="text" autocomplete="username" placeholder="Escribe tu usuario" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-emerald-500" />
             </div>
+
+            <div>
+              <label for="loginPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña</label>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+
+            <button type="button" onclick="window.app.loginParticipant()" class="w-full py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg transition">
+              🔓 Iniciar Sesión
+            </button>
           </div>
 
-          <!-- Lista rápida de cuentas existentes -->
-          <div class="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black uppercase tracking-wider text-slate-200">👥 Cuentas Registradas</h3>
-              <span class="text-[11px] text-slate-400">Protegidas con clave</span>
+          <!-- Formulario Crear Cuenta Nueva -->
+          <div id="registerPanel" class="hidden rounded-2xl bg-slate-950/90 border border-sky-500/35 p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-base font-black text-white">✨ Crear Cuenta Nueva</h3>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-black">
+                Arranca en $0.00 • 0 pujas libres
+              </span>
             </div>
-            <p class="text-xs text-slate-400">
-              Selecciona un usuario para autocompletar su nombre e ingresa su contraseña.
-            </p>
-            <div id="registeredUsersList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-              <p class="text-xs text-slate-500">Cargando cuentas...</p>
+
+            <div>
+              <label for="regUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Usuario <span class="text-rose-400">*</span></label>
+              <input id="regUsername" type="text" maxlength="28" autocomplete="username" placeholder="Elige un nombre de usuario" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-sky-400" />
             </div>
+
+            <div>
+              <label for="regDisplayName" class="block text-xs font-bold text-slate-300 mb-1.5">Nombre visible (opcional)</label>
+              <input id="regDisplayName" type="text" maxlength="32" placeholder="Cómo aparecerás en la subasta" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="regPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Contraseña <span class="text-rose-400">*</span></label>
+                <input id="regPassword" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label for="regPasswordConfirm" class="block text-xs font-bold text-slate-300 mb-1.5">Confirmar contraseña <span class="text-rose-400">*</span></label>
+                <input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200">
+              Cada cuenta nueva comienza estrictamente con <strong>$0.00 (0 pujas)</strong> y sin recargas automáticas.
+            </div>
+
+            <button type="button" onclick="window.app.registerParticipant()" class="w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm shadow-lg transition">
+              ✅ Crear Cuenta ($0.00)
+            </button>
           </div>
         </div>
       </div>
@@ -411,7 +390,6 @@
             <strong class="text-rose-300">⛔ Cuenta Suspendida:</strong> Esta cuenta está suspendida por administración. No es posible pujar ni solicitar recargas mientras continúe suspendida.
           </div>
 
-          <!-- Métricas personales -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4">
               <span class="block text-xs font-bold uppercase text-slate-400">Saldo Actual</span>
@@ -430,7 +408,6 @@
             </div>
           </div>
 
-          <!-- Ajustes de nombre visible y contraseña -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 space-y-2">
               <label for="editAliasInput" class="block text-xs font-extrabold text-slate-300">Nombre visible en la subasta</label>
@@ -454,7 +431,6 @@
           </div>
         </div>
 
-        <!-- Historiales personales + cambio de cuenta -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 panel-card rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
             <div class="flex items-center justify-between">
@@ -495,7 +471,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VISTA 3: PANEL DEL ADMINISTRADOR (PROTEGIDO CON PIN ADMIN2026)      -->
+    <!-- VISTA 3: PANEL DEL ADMINISTRADOR (PROTEGIDO CON PIN)                -->
     <!-- ===================================================================== -->
     <section id="viewAdmin" class="hidden space-y-6 animate-in">
 
@@ -514,7 +490,6 @@
           </button>
         </div>
 
-        <!-- Tarjetas de métricas operativas -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="rounded-2xl bg-slate-950/90 border border-emerald-500/30 p-4">
             <span class="block text-xs font-bold uppercase text-slate-400">Recargas Aprobadas</span>
@@ -539,7 +514,7 @@
         </div>
       </div>
 
-      <!-- Configuración del Producto y Control de Subasta -->
+      <!-- Configuración del Producto y Recargas -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 panel-card rounded-3xl p-5 sm:p-6 space-y-4">
           <h3 class="text-base font-black text-white">📦 Producto en Subasta y Control de Ronda</h3>
@@ -590,7 +565,6 @@
           </div>
         </div>
 
-        <!-- Solicitudes de Recarga Pago Móvil -->
         <div class="lg:col-span-5 panel-card rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-black text-white">💳 Recargas Pago Móvil Pendientes</h3>
@@ -602,13 +576,45 @@
         </div>
       </div>
 
-      <!-- Gestión de Cuentas de Participantes -->
+      <!-- Gestión de Cuentas de Participantes (Suspender, Reactivar, Eliminar y Saldo) -->
       <div class="panel-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base font-black text-white">👥 Gestión de Cuentas de Participantes</h3>
-          <span class="text-xs text-slate-400">Suspender, reactivar o acreditar saldo manual</span>
+          <span class="text-xs text-slate-400">Acreditar saldo, suspender, reactivar o eliminar</span>
         </div>
         <div id="admUsersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Seguridad del Administrador: Cambiar PIN -->
+      <div class="panel-card rounded-3xl p-5 sm:p-6 border border-amber-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-amber-300">🔑 Seguridad del Administrador — Cambiar Contraseña / PIN</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Actualiza el PIN que protege este panel para futuros accesos.</p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400">Mínimo 4 caracteres</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="admCurrentPinInput" class="block text-xs font-bold text-slate-300 mb-1">PIN Actual</label>
+            <input id="admCurrentPinInput" type="password" placeholder="PIN actual" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
+          </div>
+          <div>
+            <label for="admNewPinInput" class="block text-xs font-bold text-slate-300 mb-1">Nuevo PIN</label>
+            <input id="admNewPinInput" type="password" placeholder="Nuevo PIN" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
+          </div>
+          <div>
+            <label for="admConfirmPinInput" class="block text-xs font-bold text-slate-300 mb-1">Confirmar Nuevo PIN</label>
+            <input id="admConfirmPinInput" type="password" placeholder="Repite nuevo PIN" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="window.app.changeAdminPin()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm transition">
+            💾 Guardar Nuevo PIN de Admin
+          </button>
+        </div>
       </div>
     </section>
 
@@ -627,7 +633,6 @@
         <button type="button" onclick="window.app.closeModal('rechargeModal')" class="w-8 h-8 rounded-xl bg-slate-900 text-slate-400 hover:text-white font-bold">✕</button>
       </div>
 
-      <!-- Datos Oficiales de Pago Móvil -->
       <div class="rounded-2xl bg-slate-950/95 border border-emerald-500/30 p-4 space-y-1.5 text-xs">
         <p class="text-[11px] font-black uppercase text-emerald-400 mb-1">Transfiere únicamente a estos datos:</p>
         <div class="flex justify-between">
@@ -671,7 +676,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: ACCESO AL PANEL ADMIN (PIN ESTRICTO ADMIN2026)                 -->
+  <!-- MODAL: ACCESO AL PANEL ADMIN                                          -->
   <!-- ===================================================================== -->
   <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="panel-card rounded-3xl max-w-sm w-full p-6 border border-amber-500/40 shadow-2xl space-y-4 animate-in">
@@ -684,7 +689,7 @@
       </div>
 
       <p class="text-xs text-slate-400 leading-relaxed">
-        Las cuentas de participantes no tienen acceso administrativo. Ingresa el PIN del organizador para continuar.
+        Las cuentas de participantes no tienen acceso administrativo. Ingresa tu PIN de administrador para continuar.
       </p>
 
       <div>
@@ -704,7 +709,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
       collection, onSnapshot, query, orderBy, limit, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -722,7 +727,7 @@
 
     const BID_COST = 0.50;
     const BID_INCREMENT = 0.01;
-    const ADMIN_PIN = "ADMIN2026";
+    const DEFAULT_ADMIN_PIN = "ADMIN2026";
     const SESSION_USER_KEY = "sf_participant_username";
     const SESSION_ADMIN_KEY = "sf_admin_unlocked";
 
@@ -730,6 +735,7 @@
       currentView: "auction",
       participant: null,
       adminUnlocked: sessionStorage.getItem(SESSION_ADMIN_KEY) === "1",
+      adminPin: DEFAULT_ADMIN_PIN,
       auction: null,
       users: [],
       bids: [],
@@ -737,6 +743,7 @@
     };
 
     const auctionDocRef = doc(db, "system", "active_auction");
+    const adminConfigRef = doc(db, "system", "admin_config");
 
     function toast(msg, type = "info") {
       const stack = document.getElementById("toastStack");
@@ -773,6 +780,14 @@
             durationSec: 180
           });
         }
+
+        const adminSnap = await getDoc(adminConfigRef);
+        if (!adminSnap.exists()) {
+          await setDoc(adminConfigRef, { pin: DEFAULT_ADMIN_PIN, updatedAt: Date.now() });
+        } else if (adminSnap.data().pin) {
+          state.adminPin = String(adminSnap.data().pin);
+        }
+
         const badge = document.getElementById("cloudStatusBadge");
         badge.textContent = "● En Vivo";
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
@@ -783,7 +798,12 @@
       }
     }
 
-    // Suscripciones en tiempo real
+    onSnapshot(adminConfigRef, (snap) => {
+      if (snap.exists() && snap.data().pin) {
+        state.adminPin = String(snap.data().pin);
+      }
+    });
+
     onSnapshot(auctionDocRef, (snap) => {
       if (!snap.exists()) return;
       state.auction = snap.data();
@@ -794,7 +814,11 @@
       state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       const savedUsername = localStorage.getItem(SESSION_USER_KEY);
       if (savedUsername) {
-        state.participant = state.users.find(u => u.username === savedUsername) || null;
+        const found = state.users.find(u => u.username === savedUsername) || null;
+        if (!found) {
+          localStorage.removeItem(SESSION_USER_KEY);
+        }
+        state.participant = found;
       } else {
         state.participant = null;
       }
@@ -811,7 +835,6 @@
       renderAll();
     });
 
-    // Cronómetro local sincronizado de solo lectura
     setInterval(() => {
       if (!state.auction) return;
       const diff = Math.max(0, Math.floor((state.auction.endTime - Date.now()) / 1000));
@@ -892,18 +915,11 @@
       }
 
       const suspNotice = document.getElementById("auctionSuspendedNotice");
-      if (p && p.suspended) {
-        suspNotice.classList.remove("hidden");
-        document.getElementById("auctionSessionName").textContent = p.displayName || p.username;
-        document.getElementById("auctionSessionHandle").textContent = `@${p.username} • SUSPENDIDA`;
-        document.getElementById("auctionBalanceVal").textContent = fmtMoney(p.balance);
-        document.getElementById("auctionBidsAvailVal").textContent = Math.floor(Number(p.balance || 0) / BID_COST);
-        document.getElementById("auctionMyBidsVal").textContent = state.bids.filter(b => b.username === p.username).length;
-      } else if (p) {
-        suspNotice.classList.add("hidden");
+      if (p) {
+        suspNotice.classList.toggle("hidden", !p.suspended);
         const bal = Number(p.balance || 0);
         document.getElementById("auctionSessionName").textContent = p.displayName || p.username;
-        document.getElementById("auctionSessionHandle").textContent = `@${p.username}`;
+        document.getElementById("auctionSessionHandle").textContent = p.suspended ? `@${p.username} • SUSPENDIDA` : `@${p.username}`;
         document.getElementById("auctionBalanceVal").textContent = fmtMoney(bal);
         document.getElementById("auctionBidsAvailVal").textContent = Math.floor(bal / BID_COST);
         document.getElementById("auctionMyBidsVal").textContent = state.bids.filter(b => b.username === p.username).length;
@@ -916,7 +932,6 @@
         document.getElementById("auctionMyBidsVal").textContent = "0";
       }
 
-      // Lista de últimas pujas
       const list = document.getElementById("liveBidsList");
       if (state.bids.length === 0) {
         list.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Aún no se han registrado pujas en esta ronda.</div>`;
@@ -937,22 +952,6 @@
       const p = state.participant;
       const gate = document.getElementById("authGateSection");
       const personal = document.getElementById("personalAccountSection");
-
-      // Lista de cuentas registradas para autocompletar usuario
-      const usersListEl = document.getElementById("registeredUsersList");
-      if (state.users.length === 0) {
-        usersListEl.innerHTML = `<p class="text-xs text-slate-500">Aún no hay cuentas registradas. Crea la primera.</p>`;
-      } else {
-        usersListEl.innerHTML = state.users.map(u => `
-          <button type="button" onclick="window.app.prefillLogin('${u.username}')" class="w-full text-left flex items-center justify-between bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-2 rounded-xl text-xs transition">
-            <div>
-              <strong class="text-white block">${u.displayName || u.username}</strong>
-              <span class="font-mono text-slate-400">@${u.username}</span>
-            </div>
-            <span class="text-emerald-400 font-bold">Seleccionar →</span>
-          </button>
-        `).join("");
-      }
 
       if (!p) {
         gate.classList.remove("hidden");
@@ -988,7 +987,6 @@
         aliasInput.value = p.displayName || p.username;
       }
 
-      // Historial de recargas personal
       const myRecs = state.recharges.filter(r => r.username === p.username);
       const recEl = document.getElementById("accountRechargesList");
       if (myRecs.length === 0) {
@@ -1012,7 +1010,6 @@
         }).join("");
       }
 
-      // Historial de pujas personal
       const myBids = state.bids.filter(b => b.username === p.username);
       const bidsEl = document.getElementById("accountBidsList");
       if (myBids.length === 0) {
@@ -1043,7 +1040,6 @@
       document.getElementById("admPendingCount").textContent = pendingList.length;
       document.getElementById("admUsersCount").textContent = state.users.length;
 
-      // Lista recargas pendientes
       const recContainer = document.getElementById("admRechargesList");
       if (pendingList.length === 0) {
         recContainer.innerHTML = `<p class="text-xs text-slate-500">No hay recargas pendientes por aprobar.</p>`;
@@ -1063,7 +1059,6 @@
         `).join("");
       }
 
-      // Lista de usuarios
       const usersContainer = document.getElementById("admUsersList");
       if (state.users.length === 0) {
         usersContainer.innerHTML = `<p class="text-xs text-slate-500">Sin cuentas registradas.</p>`;
@@ -1078,10 +1073,13 @@
                 ${u.suspended ? '<span class="text-rose-400 ml-2">[SUSPENDIDA]</span>' : ''}
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="window.app.adminAdjustBalance('${u.username}', 2.50)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">+$2.50</button>
-              <button type="button" onclick="window.app.toggleUserSuspension('${u.username}', ${!u.suspended})" class="px-2.5 py-1.5 rounded-xl ${u.suspended ? 'bg-emerald-600 text-white' : 'bg-rose-600/80 text-white'} font-bold">
+              <button type="button" onclick="window.app.toggleUserSuspension('${u.username}', ${!u.suspended})" class="px-2.5 py-1.5 rounded-xl ${u.suspended ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-amber-600 hover:bg-amber-500 text-white'} font-bold">
                 ${u.suspended ? 'Reactivar' : 'Suspender'}
+              </button>
+              <button type="button" onclick="window.app.deleteUserAccount('${u.username}')" class="px-2.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold">
+                🗑️ Eliminar
               </button>
             </div>
           </div>
@@ -1089,7 +1087,6 @@
       }
     }
 
-    // API pública en window.app
     window.app = {
       switchView(view) {
         if (view === "admin" && !state.adminUnlocked) {
@@ -1110,7 +1107,6 @@
       },
 
       openAdminOrPrompt() {
-        // Siempre exige desbloqueo independiente de la cuenta de participante
         if (state.adminUnlocked) {
           this.populateAdminForm();
           this.switchView("admin");
@@ -1123,7 +1119,7 @@
 
       verifyAdminPin() {
         const pin = document.getElementById("adminPinField").value.trim();
-        if (pin !== ADMIN_PIN) {
+        if (pin !== state.adminPin) {
           return toast("PIN de administrador incorrecto.", "error");
         }
         state.adminUnlocked = true;
@@ -1141,6 +1137,30 @@
         renderAll();
         this.switchView("auction");
         toast("Panel Admin bloqueado.", "info");
+      },
+
+      async changeAdminPin() {
+        if (!state.adminUnlocked) return;
+        const currentPin = document.getElementById("admCurrentPinInput").value.trim();
+        const newPin = document.getElementById("admNewPinInput").value.trim();
+        const confirmPin = document.getElementById("admConfirmPinInput").value.trim();
+
+        if (currentPin !== state.adminPin) {
+          return toast("El PIN actual no coincide.", "error");
+        }
+        if (!newPin || newPin.length < 4) {
+          return toast("El nuevo PIN debe tener al menos 4 caracteres.", "error");
+        }
+        if (newPin !== confirmPin) {
+          return toast("La confirmación del nuevo PIN no coincide.", "error");
+        }
+
+        await setDoc(adminConfigRef, { pin: newPin, updatedAt: Date.now() }, { merge: true });
+        state.adminPin = newPin;
+        document.getElementById("admCurrentPinInput").value = "";
+        document.getElementById("admNewPinInput").value = "";
+        document.getElementById("admConfirmPinInput").value = "";
+        toast("PIN de administrador actualizado en la nube.", "success");
       },
 
       populateAdminForm() {
@@ -1207,12 +1227,6 @@
           : "px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:text-white transition";
       },
 
-      prefillLogin(username) {
-        this.setAuthMode("login");
-        document.getElementById("loginUsername").value = username;
-        document.getElementById("loginPassword").focus();
-      },
-
       jumpToNewAccountForm() {
         this.signOutParticipant();
         this.setAuthMode("register");
@@ -1232,7 +1246,6 @@
         const snap = await getDoc(userRef);
         if (snap.exists()) return toast("Ese usuario ya está registrado.", "error");
 
-        // Saldo estrictamente en $0.00 al crear cuenta nueva
         await setDoc(userRef, {
           username,
           displayName,
@@ -1340,8 +1353,6 @@
 
         const nextPrice = Number((Number(a.currentPrice || 0) + BID_INCREMENT).toFixed(2));
         const nextBal = Number((currentBal - BID_COST).toFixed(2));
-
-        // Si quedan menos de 15 segundos, extiende a 15s para evitar cierres instantáneos
         const nextEndTime = (a.endTime - Date.now() < 15000) ? Date.now() + 15000 : a.endTime;
 
         await updateDoc(doc(db, "users", p.username), { balance: nextBal });
@@ -1386,6 +1397,20 @@
         if (!state.adminUnlocked) return;
         await updateDoc(doc(db, "users", username), { suspended });
         toast(suspended ? `Cuenta @${username} suspendida.` : `Cuenta @${username} reactivada.`, "info");
+      },
+
+      async deleteUserAccount(username) {
+        if (!state.adminUnlocked) return;
+        const confirmed = window.confirm(`¿Eliminar permanentemente la cuenta @${username}? Esta acción no se puede deshacer.`);
+        if (!confirmed) return;
+
+        await deleteDoc(doc(db, "users", username));
+        if (localStorage.getItem(SESSION_USER_KEY) === username) {
+          localStorage.removeItem(SESSION_USER_KEY);
+          state.participant = null;
+        }
+        renderAll();
+        toast(`Cuenta @${username} eliminada.`, "success");
       }
     };
 

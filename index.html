@@ -530,12 +530,65 @@
             <span class="text-[11px] text-slate-500">Participantes en nube</span>
           </div>
         </div>
+
+        <!-- Barra de Avance de Recolección: Valor Comercial + Instalación + Ganancia -->
+        <div class="rounded-2xl bg-slate-950/90 border border-sky-500/30 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-black uppercase tracking-wider text-sky-400">📊 Cobertura de Ronda por Pujas ($0.50 c/u)</span>
+              <h3 id="admCoverageStatusTitle" class="text-base sm:text-lg font-black text-white mt-0.5">
+                Avance hacia Valor Comercial + Instalación + Ganancia
+              </h3>
+            </div>
+            <span id="admCoveragePctBadge" class="self-start sm:self-center px-3 py-1 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-sm font-black">
+              0.0%
+            </span>
+          </div>
+
+          <!-- Barra principal de progreso total -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-300">Recaudado en pujas: <strong id="admCollectedBidsVal" class="text-emerald-400">$0.00</strong></span>
+              <span class="text-slate-300">Meta total: <strong id="admTotalTargetVal" class="text-white">$0.00</strong></span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-slate-900 border border-slate-800 overflow-hidden p-0.5">
+              <div id="admTotalProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-400 to-amber-400 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Desglose del margen necesario y pujas faltantes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-1">
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <span class="block text-[10px] uppercase font-bold text-slate-400">1. Valor Comercial</span>
+              <strong id="admBreakdownRetail" class="font-mono text-sm text-white mt-0.5 block">$0.00</strong>
+              <span id="admRetailMissingText" class="text-[11px] text-slate-400 block mt-0.5">Faltan $0.00</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <span class="block text-[10px] uppercase font-bold text-slate-400">2. Costo Instalación</span>
+              <strong id="admBreakdownInstall" class="font-mono text-sm text-sky-300 mt-0.5 block">$0.00</strong>
+              <span class="text-[11px] text-slate-500 block mt-0.5">Incluido en meta</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3">
+              <span class="block text-[10px] uppercase font-bold text-slate-400">3. Ganancia Objetivo</span>
+              <strong id="admBreakdownProfit" class="font-mono text-sm text-amber-300 mt-0.5 block">$0.00</strong>
+              <span class="text-[11px] text-slate-500 block mt-0.5">Margen neto deseado</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/90 border border-amber-500/30 p-3">
+              <span class="block text-[10px] uppercase font-bold text-amber-300">Margen de Pujas Faltante</span>
+              <strong id="admRemainingMoneyVal" class="font-mono text-sm text-white mt-0.5 block">$0.00</strong>
+              <span id="admRemainingBidsVal" class="font-mono text-[11px] text-emerald-400 font-bold block mt-0.5">0 pujas ($0.50)</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Configuración del Producto y Recargas -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 panel-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <h3 class="text-base font-black text-white">📦 Producto en Subasta y Control de Ronda</h3>
+          <h3 class="text-base font-black text-white">📦 Producto en Subasta, Margen y Control de Ronda</h3>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="sm:col-span-2">
@@ -550,12 +603,22 @@
 
             <div>
               <label class="block font-bold text-slate-300 mb-1">Valor Comercial Ref. ($)</label>
-              <input id="admProdRetail" type="number" step="0.01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
+              <input id="admProdRetail" type="number" step="0.01" oninput="window.app.refreshCoveragePreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
             </div>
 
             <div>
               <label class="block font-bold text-slate-300 mb-1">Duración al Reiniciar (segundos)</label>
               <input id="admDurationSec" type="number" min="15" value="180" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Costo de Instalación ($)</label>
+              <input id="admInstallCost" type="number" step="0.01" min="0" value="0.00" oninput="window.app.refreshCoveragePreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-sky-300" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Ganancia Objetivo ($)</label>
+              <input id="admProfitTarget" type="number" step="0.01" min="0" value="0.00" oninput="window.app.refreshCoveragePreview()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-amber-300" />
             </div>
 
             <div class="sm:col-span-2">
@@ -815,6 +878,67 @@
       }
     }
 
+    function renderCoverageProgress(overrideRetail, overrideInstall, overrideProfit) {
+      if (!state.adminUnlocked || !state.auction) return;
+
+      const totalBids = Number(state.auction.totalBids || 0);
+      const collected = Number((totalBids * BID_COST).toFixed(2));
+
+      const retailInput = document.getElementById("admProdRetail");
+      const installInput = document.getElementById("admInstallCost");
+      const profitInput = document.getElementById("admProfitTarget");
+
+      const retail = overrideRetail !== undefined
+        ? Number(overrideRetail || 0)
+        : (retailInput && document.activeElement === retailInput
+            ? Number(retailInput.value || 0)
+            : Number(state.auction.retailPrice || 0));
+
+      const install = overrideInstall !== undefined
+        ? Number(overrideInstall || 0)
+        : (installInput && document.activeElement === installInput
+            ? Number(installInput.value || 0)
+            : Number(state.auction.installCost || 0));
+
+      const profit = overrideProfit !== undefined
+        ? Number(overrideProfit || 0)
+        : (profitInput && document.activeElement === profitInput
+            ? Number(profitInput.value || 0)
+            : Number(state.auction.profitTarget || 0));
+
+      const totalTarget = Number((retail + install + profit).toFixed(2));
+      const pct = totalTarget > 0 ? Math.min(100, (collected / totalTarget) * 100) : (collected > 0 ? 100 : 0);
+      const remainingMoney = Math.max(0, Number((totalTarget - collected).toFixed(2)));
+      const remainingBids = Math.ceil(remainingMoney / BID_COST);
+      const retailMissing = Math.max(0, Number((retail - collected).toFixed(2)));
+
+      document.getElementById("admCoveragePctBadge").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("admCollectedBidsVal").textContent = fmtMoney(collected);
+      document.getElementById("admTotalTargetVal").textContent = fmtMoney(totalTarget);
+      document.getElementById("admTotalProgressBar").style.width = `${pct.toFixed(1)}%`;
+
+      document.getElementById("admBreakdownRetail").textContent = fmtMoney(retail);
+      document.getElementById("admRetailMissingText").textContent = retailMissing > 0
+        ? `Faltan ${fmtMoney(retailMissing)} del producto`
+        : `✅ Producto cubierto`;
+
+      document.getElementById("admBreakdownInstall").textContent = fmtMoney(install);
+      document.getElementById("admBreakdownProfit").textContent = fmtMoney(profit);
+      document.getElementById("admRemainingMoneyVal").textContent = fmtMoney(remainingMoney);
+      document.getElementById("admRemainingBidsVal").textContent = `${remainingBids} pujas ($0.50)`;
+
+      const statusTitle = document.getElementById("admCoverageStatusTitle");
+      if (totalTarget <= 0) {
+        statusTitle.textContent = "Configura valor comercial, instalación o ganancia para calcular el margen";
+      } else if (collected >= totalTarget) {
+        statusTitle.textContent = "✅ Meta completa cubierta (Producto + Instalación + Ganancia)";
+      } else if (collected >= retail) {
+        statusTitle.textContent = "⚡ Producto cubierto — avanzando hacia Instalación y Ganancia";
+      } else {
+        statusTitle.textContent = "⏳ Recolectando para Valor Comercial, Instalación y Ganancia";
+      }
+    }
+
     async function initCloudState() {
       try {
         const snap = await getDoc(auctionDocRef);
@@ -823,6 +947,8 @@
             title: "Smartwatch Deportivo AMOLED Pro",
             description: "Reloj inteligente resistente al agua, GPS integrado y batería de 10 días. Envío nacional.",
             retailPrice: 450.00,
+            installCost: 0.00,
+            profitTarget: 0.00,
             imageUrl: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
             currentPrice: 0.00,
             totalBids: 0,
@@ -1096,6 +1222,8 @@
       document.getElementById("admPendingCount").textContent = pendingList.length;
       document.getElementById("admUsersCount").textContent = state.users.length;
 
+      renderCoverageProgress();
+
       const recContainer = document.getElementById("admRechargesList");
       if (pendingList.length === 0) {
         recContainer.innerHTML = `<p class="text-xs text-slate-500">No hay recargas pendientes por aprobar.</p>`;
@@ -1160,6 +1288,10 @@
             btn.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-300 hover:text-white transition flex items-center gap-1.5";
           }
         });
+        if (view === "admin") {
+          this.populateAdminForm();
+          renderAdminView();
+        }
       },
 
       openAdminOrPrompt() {
@@ -1224,9 +1356,19 @@
         document.getElementById("admProdTitle").value = state.auction.title || "";
         document.getElementById("admProdDesc").value = state.auction.description || "";
         document.getElementById("admProdRetail").value = state.auction.retailPrice || 0;
+        document.getElementById("admInstallCost").value = state.auction.installCost || 0;
+        document.getElementById("admProfitTarget").value = state.auction.profitTarget || 0;
         document.getElementById("admDurationSec").value = state.auction.durationSec || 180;
         document.getElementById("admProdImgUrl").value = state.auction.imageUrl || "";
         document.getElementById("admImgPreview").src = state.auction.imageUrl || "";
+        renderCoverageProgress();
+      },
+
+      refreshCoveragePreview() {
+        const retail = Number(document.getElementById("admProdRetail").value || 0);
+        const install = Number(document.getElementById("admInstallCost").value || 0);
+        const profit = Number(document.getElementById("admProfitTarget").value || 0);
+        renderCoverageProgress(retail, install, profit);
       },
 
       previewAdminImage(url) {
@@ -1251,17 +1393,20 @@
           title: document.getElementById("admProdTitle").value.trim() || "Producto en Subasta",
           description: document.getElementById("admProdDesc").value.trim(),
           retailPrice: Number(document.getElementById("admProdRetail").value) || 0,
+          installCost: Math.max(0, Number(document.getElementById("admInstallCost").value) || 0),
+          profitTarget: Math.max(0, Number(document.getElementById("admProfitTarget").value) || 0),
           imageUrl: document.getElementById("admProdImgUrl").value.trim(),
           durationSec
         };
         if (resetRound) {
           updates.currentPrice = 0.00;
+          updates.totalBids = 0;
           updates.leadingUsername = "";
           updates.leadingDisplayName = "";
           updates.endTime = Date.now() + durationSec * 1000;
         }
         await updateDoc(auctionDocRef, updates);
-        toast(resetRound ? "Ronda reiniciada a $0.00." : "Producto actualizado.", "success");
+        toast(resetRound ? "Ronda reiniciada a $0.00." : "Producto y márgenes actualizados.", "success");
       },
 
       async addAdminTime(extraSeconds) {

@@ -639,6 +639,9 @@
               <button type="button" onclick="window.app.addAdminTime(30)" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition">
                 ⏱️ +30 Segundos
               </button>
+              <button type="button" onclick="window.app.clearRecentBids()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs transition">
+                🧹 Limpiar Últimas Pujas
+              </button>
               <button type="button" onclick="window.app.saveAdminProduct(true)" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs transition">
                 🔄 Reiniciar Ronda a $0.00
               </button>
@@ -790,7 +793,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
+      getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc,
       collection, onSnapshot, query, orderBy, limit, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -842,6 +845,11 @@
 
     function fmtMoney(n) {
       return `$${Number(n || 0).toFixed(2)}`;
+    }
+
+    async function deleteAllBidsDocs() {
+      const snap = await getDocs(collection(db, "bids"));
+      await Promise.all(snap.docs.map(d => deleteDoc(doc(db, "bids", d.id))));
     }
 
     function renderWinnerBox() {
@@ -1386,6 +1394,21 @@
         reader.readAsDataURL(file);
       },
 
+      async clearRecentBids() {
+        if (!state.adminUnlocked) return;
+        const confirmed = window.confirm("¿Eliminar el listado de últimas pujas en vivo y reiniciar el líder/contador de la ronda actual?");
+        if (!confirmed) return;
+
+        await deleteAllBidsDocs();
+        await updateDoc(auctionDocRef, {
+          currentPrice: 0.00,
+          totalBids: 0,
+          leadingUsername: "",
+          leadingDisplayName: ""
+        });
+        toast("Últimas pujas eliminadas y líder/contador restaurados.", "success");
+      },
+
       async saveAdminProduct(resetRound) {
         if (!state.adminUnlocked) return;
         const durationSec = Math.max(15, Number(document.getElementById("admDurationSec").value) || 180);
@@ -1399,6 +1422,7 @@
           durationSec
         };
         if (resetRound) {
+          await deleteAllBidsDocs();
           updates.currentPrice = 0.00;
           updates.totalBids = 0;
           updates.leadingUsername = "";
@@ -1406,7 +1430,7 @@
           updates.endTime = Date.now() + durationSec * 1000;
         }
         await updateDoc(auctionDocRef, updates);
-        toast(resetRound ? "Ronda reiniciada a $0.00." : "Producto y márgenes actualizados.", "success");
+        toast(resetRound ? "Nueva ronda lista: pujas y ganador restaurados." : "Producto y márgenes actualizados.", "success");
       },
 
       async addAdminTime(extraSeconds) {
